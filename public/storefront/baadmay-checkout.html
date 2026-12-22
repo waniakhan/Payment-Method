@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Baadmay Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;background:#fff;color:#111827;font-family:'Plus Jakarta Sans',sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="flex h-9 items-center gap-2 bg-slate-950 px-4 text-xs text-slate-300">
+    <span aria-hidden="true" class="text-green-300">●</span>
+    <span>web.baadmay.com</span>
+  </div>
+  <main id="baadmay-checkout" class="mx-auto flex min-h-[calc(100vh-36px)] max-w-5xl flex-col items-center px-4 pb-8 pt-12">
+    <p class="mb-3 w-full max-w-[360px] rounded bg-amber-100 px-3 py-2 text-center text-xs font-bold text-amber-900">DEMO ONLY — no personal information is sent, stored, or verified.</p>
+    <section class="w-full max-w-[360px] overflow-hidden rounded-[24px] border border-violet-600 bg-white">
+      <div class="relative flex h-[60px] items-center justify-center bg-violet-700 text-white">
+        <button id="baadmay-back" type="button" class="absolute left-3 flex h-10 w-10 items-center justify-center text-2xl" aria-label="Back">&larr;</button>
+        <span class="text-[30px] font-bold tracking-tight">baadmay</span>
+      </div>
+      <div id="baadmay-mobile-step" class="px-5 pb-6 pt-3">
+        <h1 class="text-center text-xl font-extrabold text-black">Pay in 3 Easy Installments</h1>
+        <div class="mt-9 flex items-end justify-between gap-3">
+          <p class="max-w-[210px] text-sm leading-5 text-black">Complete your order to<br><strong>pay only <span id="baadmay-first-payment">Rs. 0</span> now</strong></p>
+          <span class="pb-1 text-base font-extrabold tracking-tight text-lime-600">Kies</span>
+        </div>
+        <div class="mt-8 rounded-[18px] border border-gray-200 p-3">
+          <label for="baadmay-mobile" class="block text-sm font-bold text-black">Please enter your mobile number:</label>
+          <input id="baadmay-mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" class="mt-2 h-[42px] w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-base focus:border-violet-600 focus:ring-violet-600" aria-describedby="baadmay-checkout-error">
+          <button id="baadmay-continue" type="button" disabled class="mt-2 h-11 w-full rounded-full bg-gray-300 text-base font-extrabold text-white disabled:cursor-not-allowed enabled:bg-violet-700">Continue</button>
+          <p id="baadmay-checkout-error" role="alert" class="hidden mt-2 text-xs font-semibold text-red-600"></p>
+        </div>
+      </div>
+      <div id="baadmay-otp-step" class="hidden px-3 pb-5 pt-3">
+        <h1 class="text-center text-xl font-extrabold text-black">Pay in 3 Easy Installments</h1>
+        <div class="mt-9 flex items-end justify-between gap-3">
+          <p class="max-w-[210px] text-sm leading-5 text-black">Complete your order to<br><strong>pay only <span id="baadmay-otp-first-payment">Rs. 0</span> now</strong></p>
+          <span class="pb-1 text-base font-extrabold tracking-tight text-lime-600">Kies</span>
+        </div>
+        <div class="mt-8 rounded-[18px] border border-gray-200 px-3 pb-3 pt-3">
+          <p class="text-sm font-bold text-black">Enter the demo OTP</p>
+          <div class="mt-2 flex justify-between gap-2" aria-label="Disabled six-digit OTP sample">
+            <span class="h-10 w-10 rounded-lg border border-gray-200 bg-gray-50"></span>
+            <span class="h-10 w-10 rounded-lg border border-gray-200 bg-gray-50"></span>
+            <span class="h-10 w-10 rounded-lg border border-gray-200 bg-gray-50"></span>
+            <span class="h-10 w-10 rounded-lg border border-gray-200 bg-gray-50"></span>
+            <span class="h-10 w-10 rounded-lg border border-gray-200 bg-gray-50"></span>
+            <span class="h-10 w-10 rounded-lg border border-gray-200 bg-gray-50"></span>
+          </div>
+          <p class="mt-3 text-center text-xs text-slate-500">OTP verification is disabled in this demo.</p>
+          <p class="mt-1 text-center text-xs text-slate-500">Resend OTP in 00:55 (sample only)</p>
+          <button id="baadmay-demo-otp-continue" type="button" class="mt-5 h-11 w-full rounded-full bg-violet-700 text-base font-extrabold text-white">Continue (demo)</button>
+          <p class="mt-3 text-center text-[11px] text-slate-500">By continuing, I agree to the <a href="#" class="underline">T&amp;C</a></p>
+        </div>
+      </div>
+      <div id="baadmay-name-step" class="hidden px-5 pb-6 pt-3">
+        <h1 class="text-center text-xl font-extrabold text-black">Pay in 3 Easy Installments</h1>
+        <div class="mt-9 flex items-end justify-between gap-3">
+          <p class="max-w-[210px] text-sm leading-5 text-black">Complete your order to<br><strong>pay only <span id="baadmay-name-first-payment">Rs. 0</span> now</strong></p>
+          <span class="pb-1 text-base font-extrabold tracking-tight text-lime-600">Kies</span>
+        </div>
+        <div class="mt-8 rounded-[18px] border border-gray-200 p-3">
+          <label for="baadmay-full-name" class="block text-sm font-bold text-black">Please enter your full name:</label>
+          <input id="baadmay-full-name" type="text" maxlength="100" placeholder="Enter your full name" autocomplete="off" class="mt-3 h-[42px] w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-base focus:border-violet-600 focus:ring-violet-600">
+          <button id="baadmay-name-continue" type="button" class="mt-5 h-11 w-full rounded-full bg-violet-700 text-base font-extrabold text-white">Continue</button>
+          <p id="baadmay-name-demo-notice" role="status" class="hidden mt-2 text-center text-xs text-red-600">Enter your name to continue.</p>
+        </div>
+      </div>
+      <div id="baadmay-passcode-step" class="hidden px-3 pb-5 pt-3">
+        <h1 class="text-center text-xl font-extrabold text-black">Pay in 3 Easy Installments</h1>
+        <div class="mt-9 flex items-end justify-between gap-3">
+          <p class="max-w-[210px] text-sm leading-5 text-black">Complete your order to<br><strong>pay only <span id="baadmay-passcode-first-payment">Rs. 0</span> now</strong></p>
+          <span class="pb-1 text-base font-extrabold tracking-tight text-lime-600">Kies</span>
+        </div>
+        <div class="mt-8 rounded-[18px] border border-gray-200 px-3 pb-4 pt-3">
+          <p class="text-sm font-bold text-black">Setup Passcode</p>
+          <div class="mt-2 flex gap-2" aria-label="Passcode sample, not editable">
+            <span class="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-gray-200 bg-gray-50">•</span>
+            <span class="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-gray-200 bg-gray-50">•</span>
+            <span class="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-gray-200 bg-gray-50">•</span>
+            <span class="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-gray-200 bg-gray-50">•</span>
+          </div>
+          <p class="mt-2 text-sm font-bold text-black">Confirm Passcode</p>
+          <div class="mt-2 flex gap-2" aria-label="Passcode confirmation sample, not editable">
+            <span class="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-gray-200 bg-gray-50">•</span>
+            <span class="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-gray-200 bg-gray-50">•</span>
+            <span class="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-gray-200 bg-gray-50">•</span>
+            <span class="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-gray-200 bg-gray-50">•</span>
+          </div>
+          <p class="mt-3 text-center text-xs text-slate-500">Passcode setup is visual only. No passcode is saved or verified.</p>
+          <button id="baadmay-passcode-continue" type="button" class="mt-4 h-11 w-full rounded-full bg-violet-700 text-base font-extrabold text-white">Continue (demo)</button>
+          <p id="baadmay-passcode-demo-notice" role="status" class="hidden mt-2 text-center text-xs text-slate-500">Demo only — no passcode was set.</p>
+        </div>
+      </div>
+      <div id="baadmay-schedule-step" class="hidden px-3 pb-5 pt-3">
+        <h1 class="text-center text-xl font-extrabold text-black">Pay in 3 Easy Installments</h1>
+        <div class="mt-9 flex items-end justify-between gap-3">
+          <p class="max-w-[210px] text-sm leading-5 text-black">Complete your order to<br><strong>pay only <span id="baadmay-schedule-first">Rs. 0</span> now</strong></p>
+          <span class="pb-1 text-base font-extrabold tracking-tight text-lime-600">Kies</span>
+        </div>
+        <div class="mt-8 rounded-[18px] border border-gray-200 p-3">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2 text-sm"><span class="flex h-6 w-6 items-center justify-center rounded-full border border-violet-600 text-[10px] text-violet-700">◕</span>Pay Now</span>
+              <span id="baadmay-pay-now-amount" class="text-sm">Rs. 0</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2 text-sm"><span class="flex h-6 w-6 items-center justify-center rounded-full bg-violet-700 text-[10px] text-white">◕</span><span id="baadmay-first-date">1st of Jan</span></span>
+              <span id="baadmay-second-payment" class="text-sm">Rs. 0</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2 text-sm"><span class="flex h-6 w-6 items-center justify-center rounded-full bg-violet-700 text-[10px] text-white">●</span><span id="baadmay-second-date">1st of Feb</span></span>
+              <span id="baadmay-third-payment" class="text-sm">Rs. 0</span>
+            </div>
+          </div>
+          <div class="mt-3 border-t border-gray-200 pt-3">
+            <div class="flex items-center justify-between font-bold">
+              <span>Total Amount</span>
+              <span id="baadmay-schedule-total">Rs. 0</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-600">(including service fees)</p>
+          </div>
+        </div>
+        <button id="baadmay-add-card" type="button" class="mt-4 h-12 w-full rounded-full bg-violet-700 text-base font-extrabold text-white">Add Credit or Debit card</button>
+        <p id="baadmay-card-demo-notice" role="status" class="hidden mt-2 text-center text-xs text-slate-500">Demo only — no card details are collected.</p>
+      </div>
+      <div id="baadmay-card-step" class="hidden px-2 pb-4 pt-3">
+        <h1 class="text-center text-base font-extrabold text-black">Pay in 3 Easy Installments</h1>
+        <div class="mt-7 flex items-end justify-between gap-2 px-2">
+          <p class="max-w-[200px] text-xs leading-4 text-black">Complete your order to<br><strong>pay only <span id="baadmay-card-first-payment">Rs. 0</span> now</strong></p>
+          <span class="text-sm font-extrabold text-lime-600">Kies</span>
+        </div>
+        <div class="mt-5 rounded-xl border border-gray-200 p-2">
+          <div class="flex items-start justify-between text-xs font-semibold">
+            <span>Add Credit or Debit Card<br><small class="font-normal">(No wallets or virtual cards)</small></span>
+            <span class="font-extrabold text-blue-700">VISA <span class="text-red-500">●</span></span>
+          </div>
+          <label class="mt-3 block text-[10px] text-slate-500">Card number</label>
+          <div aria-label="Demo card number placeholder" class="mt-1 flex h-8 items-center rounded border border-gray-400 px-2 text-[10px] text-gray-400">1234 1234 1234 1234</div>
+          <div class="mt-1 flex gap-1 text-[9px] font-bold text-blue-700"><span>VISA</span><span class="text-red-500">●</span><span class="text-orange-500">●</span></div>
+          <label class="mt-2 block text-[10px] text-slate-500">Expiry date</label>
+          <div aria-label="Demo expiry date placeholder" class="mt-1 flex h-8 items-center rounded border border-gray-400 px-2 text-[10px] text-gray-400">MM/YY</div>
+          <label class="mt-2 block text-[10px] text-slate-500">Security code</label>
+          <div aria-label="Demo security code placeholder" class="mt-1 flex h-8 items-center justify-between rounded border border-gray-400 px-2 text-[10px] text-gray-400"><span>CVV</span><span aria-hidden="true">▣</span></div>
+          <label class="mt-2 flex items-start gap-1.5 text-[9px] text-slate-600">
+            <input type="checkbox" disabled class="mt-0.5 h-3 w-3 rounded border-gray-400">
+            <span>Save card details to check out faster everywhere Checkout.com is available</span>
+          </label>
+          <p class="mt-3 text-center text-[8px] uppercase tracking-widest text-slate-500">Demo payment form · card details are not requested</p>
+        </div>
+        <button id="baadmay-demo-pay" type="button" disabled class="mt-4 h-9 w-full rounded-full bg-gray-300 text-xs font-extrabold text-white">Pay <span id="baadmay-card-pay-amount">Rs. 0</span></button>
+        <button id="baadmay-card-back" type="button" class="mt-2 block w-full text-center text-[10px] font-bold text-violet-700 underline">Go Back</button>
+      </div>
+    </section>
+    <div class="mt-5 w-full max-w-[320px] text-center">
+      <div class="border-2 border-black px-2 py-1 text-sm font-extrabold tracking-wide text-black">100% SHARIAH COMPLIANT</div>
+      <p class="mt-3 text-xs text-slate-500">Need Help? Call Customer Support at 021-111-111-236</p>
+      <button id="baadmay-cancel" type="button" class="mt-2 text-xs font-bold text-black underline">Cancel to return and pay full amount upfront</button>
+    </div>
+  </main>
+  <script src="/storefront/storefront.js" defer></script>
+</body>
+</html>

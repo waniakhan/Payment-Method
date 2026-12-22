@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Wayfair &amp; Digimall Mega Store - Home &amp; Holiday Superstore</title>
+  <!-- Font Setup: Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap"
+    rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Tailwind CSS v3 with forms and container queries -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Tailwind Configuration for Teal Commerce Grid (#2d9494) -->
+  <script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#2d9494',
+              50: '#f0f9f9',
+              100: '#d7f0f0',
+              200: '#b4e2e2',
+              300: '#82cdcd',
+              400: '#4fb2b2',
+              500: '#2d9494',
+              600: '#247777',
+              700: '#206060',
+              800: '#1d4e4e',
+              900: '#1b4242',
+              dark: '#133333'
+            },
+            surface: {
+              DEFAULT: '#f9f9ff',
+              dim: '#cfdaf2',
+              bright: '#f9f9ff',
+              container: '#f0f3ff',
+              card: '#ffffff'
+            },
+            accent: {
+              gold: '#e69500',
+              badge: '#2d9494',
+              red: '#d93b3b',
+              purple: '#5b2b82'
+            },
+            crimson: {
+              DEFAULT: '#D91B24',
+              light: '#FFF1F2'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif']
+          },
+          borderRadius: {
+            DEFAULT: '8px',
+            'sm': '4px',
+            'md': '6px',
+            'lg': '8px',
+            'xl': '12px',
+            '2xl': '16px'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Custom CSS for specialized styles & layout aesthetics -->
+  <style data-purpose="base-styling">
+    body {
+      background-color: #fbfbfc;
+      color: #1a1a1a;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #c2dada;
+      border-radius: 9999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+  </style>
+  <style data-purpose="decorative-badges">
+    .verified-pill {
+      background: linear-gradient(135deg, #2d9494, #206060);
+      color: #ffffff;
+    }
+
+    .deal-badge {
+      background-color: #d93b3b;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.68rem;
+      letter-spacing: 0.025em;
+    }
+
+    .badge-icon-btn {
+      transition: all 0.2s ease;
+    }
+
+    .badge-icon-btn:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-gray-900 bg-[#fafafa]">
+  <!-- Delivery Announcement -->
+  <div class="bg-[#217373] text-white text-xs py-2 px-4 text-center font-medium shadow-sm transition-all"
+    data-purpose="logistics-notice">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+      <i class="fa-solid fa-circle-exclamation text-teal-200"></i>
+      <span>Dear customers, Please note that deliveries to parts of Quetta, Pasni &amp; some areas of Balochistan are
+        affected due to restricted logistic movement &amp; deliveries will be delayed in these regions, apologies for
+        the inconvenience it may cause !!</span>
+    </div>
+  </div>
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 lg:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-4 lg:gap-8">
+        <a class="flex items-center gap-2.5 flex-shrink-0" href="/">
+          <div class="leading-tight"><span class="text-xl font-extrabold tracking-tight text-gray-900 block">faysal<span
+                class="text-brand">bank</span></span></div>
+        </a>
+        <div class="flex-1 max-w-2xl relative hidden md:block">
+          <form
+            class="flex items-center rounded-lg border-2 border-brand bg-white overflow-hidden shadow-sm focus-within:ring-2 focus-within:ring-brand/20"
+            onsubmit="event.preventDefault();">
+            <input aria-label="Search items"
+              class="w-full px-4 py-2 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none border-0 focus:ring-0"
+              placeholder="What are you looking for?" type="text">
+            <button aria-label="Search button"
+              class="bg-brand text-white px-5 py-2.5 hover:bg-brand-600 transition-colors flex items-center justify-center"
+              type="submit"><i class="fa-solid fa-magnifying-glass text-sm"></i></button>
+          </form>
+        </div>
+        <div class="flex items-center gap-4 lg:gap-6">
+          <a class="flex items-center gap-2 text-gray-700 hover:text-brand transition-colors text-xs font-semibold"
+            href="#signin">
+            <div
+              class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-brand-50 hover:text-brand">
+              <i class="fa-regular fa-user text-sm"></i></div><span
+              class="hidden lg:inline leading-tight">Welcome<br><span class="text-brand font-bold">Wania
+                Test</span></span>
+          </a>
+          <a class="flex items-center gap-3 bg-brand-50 border border-brand/20 px-3.5 py-1.5 rounded-lg text-brand hover:bg-brand hover:text-white transition-all shadow-sm"
+            href="#cart">
+            <div class="relative"><i class="fa-solid fa-bag-shopping text-lg"></i><span
+                class="absolute -top-2 -right-2 bg-crimson text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+            </div>
+            <div class="text-left text-xs font-semibold leading-tight"><span
+                class="block text-[10px] opacity-80 uppercase tracking-wider">My Cart</span><span class="font-bold">PKR
+                0</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="bg-brand text-white text-xs font-medium border-t border-brand-600">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between overflow-x-auto scrollbar-none">
+        <div class="flex items-center space-x-1 whitespace-nowrap py-2.5">
+          <div class="relative group mr-4"><a href="/storefront/category.html"
+              class="bg-[#206969] px-3.5 py-1.5 rounded-md font-bold flex items-center gap-2 hover:bg-[#185353] transition"><i
+                class="fa-solid fa-bars-staggered"></i><span>Electronics</span><i
+                class="fa-solid fa-chevron-down text-[10px] ml-1"></i></a></div>
+          <a class="px-3 py-1.5 rounded hover:bg-white/10 transition flex items-center gap-1.5" href="#flash-sale"><i
+              class="fa-solid fa-bolt text-amber-300"></i> Flash Sale</a>
+          <a class="px-3 py-1.5 rounded hover:bg-white/10 transition flex items-center gap-1.5" href="#best-seller"><i
+              class="fa-solid fa-crown text-amber-300"></i> Best Seller</a>
+          <a class="px-3 py-1.5 rounded hover:bg-white/10 transition flex items-center gap-1.5" href="#top-products"><i
+              class="fa-solid fa-fire text-amber-300"></i> Top Products</a>
+          <a class="px-3 py-1.5 rounded hover:bg-white/10 transition flex items-center gap-1.5" href="#new-in"><i
+              class="fa-solid fa-sparkles text-amber-300"></i> New In</a>
+        </div>
+        <div id="noorApplyBar" class="items-center justify-end pl-4 pr-1 py-1 flex-shrink-0">
+          <a class="noor-apply-btn" href="https://fbl-lead-generation-form.vercel.app/"
+            aria-label="Apply for Noor Card"><i class="fa-solid fa-credit-card"></i> Apply for Noor Card <i
+              class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <style>
+    #categoryPopupOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(12, 35, 35, .58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      backdrop-filter: blur(3px)
+    }
+
+    #categoryPopup {
+      position: relative;
+      width: min(780px, 100%);
+      background: #fff;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, .28);
+      border-top: 5px solid #2d9494;
+      animation: popupIn .35s ease-out
+    }
+
+    @keyframes popupIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(.98)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    #categoryPopup .popup-close {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: #f1f5f5;
+      color: #334155;
+      font-size: 22px;
+      cursor: pointer
+    }
+
+    .category-popup-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 10px;
+      border: 1px solid #dbe9e9;
+      border-radius: 10px;
+      background: #fbfefe;
+      color: #245f60;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .2s
+    }
+
+    .category-popup-link:hover {
+      background: #2d9494;
+      color: white;
+      border-color: #2d9494;
+      transform: translateY(-2px)
+    }
+
+    #noorApplyBar {
+      display: none;
+      align-items: center;
+      justify-content: flex-end
+    }
+
+    .noor-apply-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      color: #176464;
+      font-size: 11px;
+      white-space: nowrap;
+      font-weight: 800;
+      text-decoration: none;
+      background: #ffdf00;
+      color: #183f3f;
+      box-shadow: 0 0 0 0 rgba(255, 223, 0, .55);
+      animation: noorPulse 1.15s infinite;
+    }
+
+    @keyframes noorPulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 223, 0, .65)
+      }
+
+      50% {
+        transform: scale(1.045);
+        box-shadow: 0 0 0 7px rgba(255, 223, 0, 0);
+        filter: brightness(1.08)
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 223, 0, 0)
+      }
+    }
+
+    #noorPopupBanner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 24px;
+      margin: 0 0 24px;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(110deg, #185b59, #2d9494);
+      box-shadow: 0 3px 8px rgba(20, 80, 80, .18)
+    }
+
+    #noorPopupBanner .noor-banner-title {
+      font-size: clamp(19px, 3vw, 28px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.03em
+    }
+
+    #noorPopupBanner .noor-banner-subtitle {
+      font-size: 11px;
+      line-height: 1.5;
+      margin-top: 5px;
+      color: #e6ffff
+    }
+
+    .noor-banner-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: #ffdf00;
+      color: #183f3f;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .12)
+    }
+
+    @media(max-width:600px) {
+      #categoryPopup {
+        padding: 24px 16px 18px
+      }
+
+      .category-popup-link {
+        font-size: 11px;
+        padding: 10px 5px
+      }
+
+      #noorPopupBanner {
+        padding: 17px 14px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px
+      }
+
+      #noorApplyBar {
+        padding-left: 5px
+      }
+
+      .noor-apply-btn {
+        font-size: 9px;
+        padding: 8px 9px;
+        gap: 5px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .noor-apply-btn {
+        animation: none
+      }
+
+      #categoryPopup {
+        animation: none
+      }
+    }
+  </style>
+  <div id="categoryPopupOverlay" role="dialog" aria-modal="true" aria-labelledby="categoryPopupTitle">
+    <div id="categoryPopup">
+      <button class="popup-close" id="closeCategoryPopup" aria-label="Close category popup">&times;</button>
+      <div id="noorPopupBanner">
+        <div>
+          <span
+            class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/20 rounded-full px-3 py-1 mb-2">Faysal
+            Bank Noor Card</span>
+          <div class="noor-banner-title">0% Markup Installments on DigiMall</div>
+          <p class="noor-banner-subtitle">Convert purchases up to 12 months with 0% processing fee for Faysal Noor Card
+            Holders</p>
+        </div>
+        <a class="noor-banner-cta" href="https://fbl-lead-generation-form.vercel.app/"
+          aria-label="Apply for Noor Card">APPLY FOR NOOR CARD <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <script>
+      (function () {
+        const overlay = document.getElementById('categoryPopupOverlay');
+        const closeBtn = document.getElementById('closeCategoryPopup');
+        const applyBar = document.getElementById('noorApplyBar');
+        function closePopup() { overlay.style.display = 'none'; applyBar.style.display = 'flex'; }
+        closeBtn.addEventListener('click', closePopup);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) closePopup(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.style.display !== 'none') closePopup(); });
+      })();
+  </script>
+
+  <!-- END: MainHeader -->
+  <!-- END: PromoTickerBanner -->
+  <!-- Main Content Wrap -->
+  <main class="max-w-[1440px] mx-auto px-4 py-4 space-y-10">
+
+
+    <!-- BEGIN: HolidayDealWeekHero -->
+    <a href="#" class="w-full rounded-2xl overflow-hidden shadow-lg border border-teal-100 block"
+      data-purpose="hero-promotional-banner"><img
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyvIuVgjTOCVxde9-sVSvastqYKa0l2ATlVJ8Woo2LVIB_z42fzI_p_EBzPUU-lvgOafOPpDEgpuVRzlR7qrQotYx8gnMHePsVFZ18ligTDBerCYG2wKlTNc4B2bEwvoKBlLw7TfXzgdLHxGh-UckRU_q52RFiu-pGhMoxudWA_5dy6MUXSJfDAbfaNWf1GNwB-A8CdD4WYkCdfdTQ32ViIXVyC8sv0VPo7bvnNSR7TAEG2SSk-QoDvD2c8wSX5ZP90jE"
+        alt="Faysal Digimall 10.10 Sale Up to 60% Off" class="w-full h-auto object-cover"></a>
+    <!-- END: HolidayDealWeekHero -->
+    <!-- BEGIN: DualCarouselPromoSection -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6" data-purpose="dual-product-carousels">
+      <!-- Left Column: Up to 70% OFF Holiday Deal Week -->
+      <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-xs">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
+          <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
+            <span class="">Up to 70% OFF: Holiday Deal Week</span>
+
+          </h2>
+          <a class="text-xs font-semibold text-[#2d9494] hover:underline" href="#">View All →</a>
+        </div>
+        <!-- 4 Grid Products -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="group relative flex flex-col">
+            <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+                alt="Modern LED Smart TV with clean background"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnIrt4LJqwCGNnOWLz801AkSPryqmlDnJKnw6tIrLYf7c0_XlK_-AKuiYGFAcNccJjK4vNK_p6aEOB_NJSHDN2IUn7Wc038fH2k-fHLm9H3sGHVDwUnXXveimKCVkT_Th5UN4haIFg2Yv9Cw9SvNh2kU5ZGpm_Fi2OcnChT5oEKTR5qHy0axh1R3B9KDqtmtcvoA4HZSMzQay74zJ6FrylFAkSmyJMcCjcjyx1I1ipfy6ZSKtBw9ELrA">
+            </div><span
+              class="bg-[#2d9494] text-white text-[10px] font-bold inline-block text-center py-0.5 px-2 rounded mb-1">Samsung
+              Led</span>
+            <a href="/storefront/product.html" class="text-xs font-semibold text-gray-800 line-clamp-1">TCL 32S51K FHD Smart TV</a>
+            <div class="flex items-baseline gap-1 mt-0.5"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                44,999</span><span class="text-[11px] text-gray-400 line-through">Rs. 58,000</span></div>
+            <div class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 font-medium"><span class="truncate">TCL
+                Official Store</span></div>
+          </div>
+          <div class="group relative flex flex-col">
+            <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+                alt="Apple iPhone 14 Pro"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&amp;fit=crop&amp;w=500&amp;q=80">
+            </div><span
+              class="bg-[#2d9494] text-white text-[10px] font-bold inline-block text-center py-0.5 px-2 rounded mb-1">Infinix
+              Mobile phone</span>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Apple iPhone 14 Pro 256GB</p>
+            <div class="flex items-baseline gap-1 mt-0.5"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                385,000</span><span class="text-[11px] text-gray-400 line-through">Rs. 420,000</span></div>
+            <div class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 font-medium"><span
+                class="truncate">iShopping Certified</span></div>
+          </div>
+          <div class="group relative flex flex-col">
+            <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+                alt="Xiaomi Redmi Note Smartphone"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+                src="https://zellen.com.pk/assets/generated/pixel-7-pro.webp"></div><span
+              class="bg-[#2d9494] text-white text-[10px] font-bold inline-block text-center py-0.5 px-2 rounded mb-1">Xiaomi
+              Redmi Note</span>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Google Pixel 7A 5G 128GB</p>
+            <div class="flex items-baseline gap-1 mt-0.5"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                132,500</span><span class="text-[11px] text-gray-400 line-through">Rs. 155,000</span></div>
+            <div class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 font-medium"><span
+                class="truncate">DigiMall Direct</span></div>
+          </div>
+          <div class="group relative flex flex-col">
+            <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+                alt="Apple AirPods" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsLWgXYziOdXMLewguSiNnlnwTapQTHigvULOf7wjXgefgr-t_nr3hVZTK72Nvu8GYWjzMk3xdhWUG_XvUhrix9yMGuGADueIwyrPu6MIVqFlLZQp2iC6lfXsUz4J61N3-NX-83PoFNJ1cxc6Bf8GpCkdzlrsgb5ePdAH4mHxC7ZC1fWAAjcTSdOfd3ajrZUaFmrTIAOEVrJFKP-RfjOX6CMxMOiRW8cVvUBcn9-JlIPjarOJX5UMuxA">
+            </div><span
+              class="bg-[#2d9494] text-white text-[10px] font-bold inline-block text-center py-0.5 px-2 rounded mb-1">Mega
+              Deal</span>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Kenwood 1.5-Ton Inverter AC</p>
+            <div class="flex items-baseline gap-1 mt-0.5"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                164,000</span><span class="text-[11px] text-gray-400 line-through">Rs. 185,000</span></div>
+            <div class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 font-medium"><span
+                class="truncate">Kenwood Official</span><span class="text-gray-400 text-[10px]">•</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Right Column: Verified items for you -->
+      <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-xs">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
+          <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
+            <span class="">Verified items for you</span>
+
+          </h2>
+          <a class="text-xs font-semibold text-[#2d9494] hover:underline" href="#">Explore More →</a>
+        </div>
+        <!-- 4 Grid Products -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="group relative flex flex-col">
+            <div class="relative aspect-square rounded-lg bg-gray-100 overflow-hidden mb-2"><img
+                alt="Modern LED Smart TV with clean background"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnIrt4LJqwCGNnOWLz801AkSPryqmlDnJKnw6tIrLYf7c0_XlK_-AKuiYGFAcNccJjK4vNK_p6aEOB_NJSHDN2IUn7Wc038fH2k-fHLm9H3sGHVDwUnXXveimKCVkT_Th5UN4haIFg2Yv9Cw9SvNh2kU5ZGpm_Fi2OcnChT5oEKTR5qHy0axh1R3B9KDqtmtcvoA4HZSMzQay74zJ6FrylFAkSmyJMcCjcjyx1I1ipfy6ZSKtBw9ELrA">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Haier No-Frost Refrigerator</p>
+            <div class="flex items-baseline gap-1 mt-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                124,999</span></div>
+            <div class="mt-1.5 flex items-center flex-wrap gap-1"><span
+                class="text-[11px] text-gray-500 font-medium">Haier Pakistan</span><span
+                class="text-gray-400 text-[10px]">•</span><span
+                class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                  class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                  <path clip-rule="evenodd"
+                    d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    fill-rule="evenodd"></path>
+                </svg>Official Store</span></div>
+          </div>
+          <div class="group relative flex flex-col">
+            <div class="relative aspect-square rounded-lg bg-gray-100 overflow-hidden mb-2"><img
+                alt="Samsung Galaxy S24 Ultra"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://images.samsung.com/is/image/samsung/p6pim/sa_en/2401/gallery/sa-en-galaxy-s24-s928-sm-s928bztqmea-539325349?$624_624_PNG$">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Samsung Galaxy S24 Ultra</p>
+            <div class="flex items-baseline gap-1 mt-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                399,999</span></div>
+            <div class="mt-1.5 flex items-center flex-wrap gap-1"><span
+                class="text-[11px] text-gray-500 font-medium">Samsung Pakistan</span><span
+                class="text-gray-400 text-[10px]">•</span><span
+                class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                  class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                  <path clip-rule="evenodd"
+                    d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    fill-rule="evenodd"></path>
+                </svg>Official Store</span></div>
+          </div>
+          <div class="group relative flex flex-col">
+            <div class="relative aspect-square rounded-lg bg-gray-100 overflow-hidden mb-2"><img
+                alt="Full Body Luxury Massage Chair"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://osim.com.au/cdn/shop/collections/ChatGPT_Image_May_29_2026_11_01_13_PM.png?v=1783397163">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Zero Gravity Massage Chair</p>
+            <div class="flex items-baseline gap-1 mt-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                340,000</span></div>
+            <div class="mt-1.5 flex items-center flex-wrap gap-1"><span
+                class="text-[11px] text-gray-500 font-medium">Sereno Life</span><span
+                class="text-gray-400 text-[10px]">•</span><span
+                class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                  class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                  <path clip-rule="evenodd"
+                    d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    fill-rule="evenodd"></path>
+                </svg>Official Store</span></div>
+          </div>
+          <div class="group relative flex flex-col">
+            <div class="relative aspect-square rounded-lg bg-gray-100 overflow-hidden mb-2"><img
+                alt="Sereno Zero Gravity Luxury Massage Chair"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2__xW_673rMyOXmSIc2cPR3FDsbSXWyLj8wzeDmptLwLdWVnUENP101pdMCB6EDFCrmp7BVPIG7TdG0p1gDr6YDIR1vN6mFAVmZhBsjzlf2XALqXs3gV_G2WhybUz7Hs8YVh0q2PyZbOgLp6UhPECjR5C5uB1Otx9IUzv-QPu7i7sDGhcuLpgKA0Tib-Ed2sFcduclHKjYFPEZb3x8RXegxedaQL7JNMijY5Udw_zJfcNxJJvGvs_yw">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Sereno Zero Gravity Massage Chair</p>
+            <div class="flex items-baseline gap-1 mt-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                235,000</span></div>
+            <div class="mt-1.5 flex items-center flex-wrap gap-1"><span
+                class="text-[11px] text-gray-500 font-medium">Sereno Life</span><span
+                class="text-gray-400 text-[10px]">•</span><span
+                class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                  class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                  <path clip-rule="evenodd"
+                    d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    fill-rule="evenodd"></path>
+                </svg>Official Store</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: DualCarouselPromoSection -->
+
+    <!-- BEGIN: DealOfTheDaySection -->
+    <section
+      class="bg-white rounded-2xl border-2 border-teal-500/30 overflow-hidden shadow-sm flex flex-col md:flex-row items-center"
+      data-purpose="deal-of-the-day">
+      <div
+        class="bg-[#247777] text-white p-6 md:p-8 flex flex-col justify-center items-start md:w-1/3 w-full self-stretch">
+        <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded text-teal-100 mb-2">24
+          HRS ONLY</span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight">deal of the day</h3>
+        <p class="text-xs text-teal-100 mt-2">Deep daily markdown on customer favorites before time runs out!</p>
+      </div>
+      <div class="p-6 flex-1 flex flex-col sm:flex-row items-center justify-between gap-6 w-full">
+        <div
+          class="w-48 h-48 sm:w-56 sm:h-56 flex-shrink-0 flex items-center justify-center p-2 bg-gray-50/50 rounded-xl">
+          <img alt="Sony PlayStation 5 Slim Console with DualSense Wireless Controller"
+            class="w-full h-full object-contain drop-shadow-sm"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-2_nKIFMRT-CglanwQUiVWQ5zLKGvR1yL7ty2YSmgRCkSqY_Wy9kYYMfkrLmxXlbtIUwfq5b-1GdPEGaEwGTu2PhuA91p5a-oc9MXrHusa0NjhanJVo90XUPuClXhFN_ET7JElc0mhQb_pog8-1VoNvz7Zz6NJedGiJxWuQhJjboKDyBo9KxdHThyHWJkjglUtaoVq6tr0JXO80HJmkQzqJ-4p23-KlqO8y7C3OXTt74T_bIW4EULWQ">
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1"></div>
+          <h4 class="text-base sm:text-lg font-bold text-gray-900 leading-snug">Sony PlayStation 5 Slim Console (1TB
+            SSD, Disc Edition) with DualSense Controller</h4>
+          <p class="text-xs text-gray-500 mt-1 leading-relaxed">Ultra-High Speed 1TB Custom SSD, Ray Tracing, 4K-TV
+
+            Gaming up to 120fps, HDR Technology, Tempest 3D AudioTech, Haptic Feedback &amp; Adaptive Triggers.</p>
+          <div class="flex items-baseline gap-2 mt-2 flex-wrap"><span
+              class="text-xl sm:text-2xl font-extrabold text-[#206060]">Rs. 174,999</span><span
+              class="text-xs text-gray-400 line-through">Rs. 215,000</span><span
+              class="text-xs font-bold text-red-600 bg-red-50 px-1.5 py-0.5 rounded border border-red-300">Save
+              19%</span></div>
+          <p class="text-[11px] font-semibold text-teal-700 mt-1 flex items-center gap-1">As low as Rs. 14,583/mo (48
+            M&nbsp; / Month)</p>
+          <div class="mt-2 text-xs text-gray-500 font-medium flex items-center gap-1"><span
+              style="color: rgb(31, 41, 55); font-size: 0.75rem; font-weight: 600;" class="">Sony Pakistan</span></div>
+          <div
+            class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#e6f4f4] text-[#2d9494] border border-[#2d9494]/30 w-fit">
+            <svg class="w-3.5 h-3.5 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+            </svg><span class="">Official Store</span></div>
+        </div>
+        <div class="flex-shrink-0"></div>
+      </div>
+    </section>
+    <!-- END: DealOfTheDaySection -->
+
+    <!-- BEGIN: CircularCategoryHub -->
+    <section class="py-2" data-purpose="circular-category-navigation">
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-4 sm:gap-6 text-center items-start py-4"><a
+          class="group flex flex-col items-center" href="#">
+          <div
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-gray-200 group-hover:border-[#2d9494] shadow-sm flex items-center justify-center p-2 transition duration-300 overflow-hidden">
+            <img alt="Smartphones" class="w-full h-full object-contain group-hover:scale-110 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1WlH2lWzAH_LfaYBi6_tSbWlzH0pYitBEKr0eXZgW4uftjxHuHD_B0UhGND3JjFpOQU1mMJIvk3O5oSc0UqOA-qqqm0uCWA-hYR71yVjJnnY12C5FYzpXpteN-N4wWZ9wBXd3VxaCMSUz3Rt5vY__BLXWA9NJlYE2uEzAv655FH2UVVRWgcPA5otxZBtGiGvnQVsHMD9DFVCSurEhf0Orp1cyQQiTXJbhaheFTBllf1e9LnzwjCH1M8teU">
+          </div><span
+            class="text-xs sm:text-sm font-semibold text-gray-700 mt-3 group-hover:text-[#2d9494] transition line-clamp-1">Smartphones</span>
+        </a><a class="group flex flex-col items-center" href="#">
+          <div
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-gray-200 group-hover:border-[#2d9494] shadow-sm flex items-center justify-center p-2 transition duration-300 overflow-hidden">
+            <img alt="Smart TVs" class="w-full h-full object-contain group-hover:scale-110 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1WI_pRNmzXqY4RJXCTE3U3tcCiqpQGssn9EYoxAKXSZKrgbcWldvN5goImaPQlslTBNjEwjH935DPw7vsUyc35c2YRrBvQkrVX_gHgQ2hVM7z5kAN8UE1JNJt01zoklutsw405r3_s6npLrYRomEmul0Yz0UeC5-MJrv0cUeqNByTgOWarnDxeiUHGkqDurKWBQyGmUhT7xhTzEouOs7hAov11iaOa6SgZwwGRXtnQk4mw2An8kHGMktP4">
+          </div><span
+            class="text-xs sm:text-sm font-semibold text-gray-700 mt-3 group-hover:text-[#2d9494] transition line-clamp-1">Smart
+            TVs</span>
+        </a><a class="group flex flex-col items-center" href="#">
+          <div
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-gray-200 group-hover:border-[#2d9494] shadow-sm flex items-center justify-center p-2 transition duration-300 overflow-hidden">
+            <img alt="Inverter ACs" class="w-full h-full object-contain group-hover:scale-110 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1UeWs5MB9Q7_WefQyqab-EtePfOvet1Rrkzdj3Xd3g7RQvFCnVnY8-YPLhXIexz34ryCp6_FZPEh6GxkrFIFJDg5quFIXmI-9XLfw86mxLmZ-thi5pe80blr1ESZHdRlNxAuaKpyfVMuOEAP7oE07TQokYvNlv_bv3CnyHjruhH2DQSgwp0lgTw0BNcC_K5yppYEmVJG5U1mqSNhCa9NdyxjNNkhh18NAa1-e4aKRk9W7t4kvX31Bj245w">
+          </div><span
+            class="text-xs sm:text-sm font-semibold text-gray-700 mt-3 group-hover:text-[#2d9494] transition line-clamp-1">Inverter
+            ACs</span>
+        </a><a class="group flex flex-col items-center" href="#">
+          <div
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-gray-200 group-hover:border-[#2d9494] shadow-sm flex items-center justify-center p-2 transition duration-300 overflow-hidden">
+            <img alt="Home Appliances" class="w-full h-full object-cover group-hover:scale-110 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1Uuq-70eLj6FTjGyp-S790Q40sLPOU6DbiVmiJVG-hK5BU-i-WHAV9tvp3NXdvYkkAA6WCtEpimDKJYbaSKt364ngkCPWVMXz19gvl-_-oHoXJOlCM8IFlLUI3jKuTdRT5mJuaZW8GFAYR4hyDXAr7u4NzQidKTdK36GsYITevMuxiXmQqv_oliVsg0Z8FG6QxqFRFCA7SyVZqZBBYW9PTKFvFTz2DbCbMi3_wEUnatscNWnWrzUSEA-xd_">
+          </div><span
+            class="text-xs sm:text-sm font-semibold text-gray-700 mt-3 group-hover:text-[#2d9494] transition line-clamp-1">Home
+            Appliances</span>
+        </a><a class="group flex flex-col items-center" href="#">
+          <div
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-gray-200 group-hover:border-[#2d9494] shadow-sm flex items-center justify-center p-2 transition duration-300 overflow-hidden">
+            <img alt="Refrigerators &amp; Washers"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1UGpYXimChp3aUXkL3Jv0EgbqJnoX7eYKmjIkvtPbym0hgPCWrXsVOEDLHBdmonOTgKpdBvfZQC02AHHR6VC2vbPiSbw-F3DVXT8hlGVXdI0GUNWRHcPtfhyQmVXEUQ3rV-XpJLZB6kxC5Gny_YBaaDnK90hr1OZ68qjk6CKAx0BdssEF5ZpVP79uQAWdRa89mHKRKnd11kr3ViXcVi526XN2K4rL362IO_tFT9CqH7sXoC8x79iNiGPtX7">
+          </div><span
+            class="text-xs sm:text-sm font-semibold text-gray-700 mt-3 group-hover:text-[#2d9494] transition line-clamp-1">Refrigerators
+            &amp; Washers</span>
+        </a><a class="group flex flex-col items-center" href="#">
+          <div
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-gray-200 group-hover:border-[#2d9494] shadow-sm flex items-center justify-center p-2 transition duration-300 overflow-hidden">
+            <img alt="Laptops &amp; Computing"
+              class="w-full h-full object-contain group-hover:scale-110 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1X_8jo6emwugQocK5iCwAZc-i7V6SHOwxXCmFLnr_YGltZNI5UHfZcKHLa6pwnbI6WCsBH0bDYL-Rw9uxf4eG3wDBaiiFpC0wK5KmUatx8ZuK1FacB6eaieNE2aKc2iTOVo4jG3K93JtEdotwOUTZfql9A04wcIcGx8axe2M-LPQwUKyK5s9ggdbuO_j5w0GnZd-l1soomYpQEXMV_x8KvLuWGcb0peAH67oNoYutw-R3WBc1NgNQ69UHbd">
+          </div><span
+            class="text-xs sm:text-sm font-semibold text-gray-700 mt-3 group-hover:text-[#2d9494] transition line-clamp-1">Laptops
+            &amp; Computing</span>
+        </a><a class="group flex flex-col items-center" href="#">
+          <div
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-gray-200 group-hover:border-[#2d9494] shadow-sm flex items-center justify-center p-2 transition duration-300 overflow-hidden">
+            <img alt="Smart Watches &amp; Audio"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1VedGALeb27qDGOoVqNSF_hcwtEiolrPT2BXsHYet3YmfDjh473-Dx12CdKlu2NN5EmfFI-ICGAa7dv_4bn6GfyT_fwL0qPeh3pDImig3_Q_a_lmSZS1apfjBjdDoG46CPn_oMIljsG6m0jOyz3wTb3ud2X3gkjOmtGj_gymINGoeth0imsBs4gMpSTJJIWCc82SisNngRhAT5PhW1ZigxXAsLbYzWeJ_O_X1mMi9Mi-yMogOt7BLJzTifC">
+          </div><span
+            class="text-xs sm:text-sm font-semibold text-gray-700 mt-3 group-hover:text-[#2d9494] transition line-clamp-1">Smart
+            Watches &amp; Audio</span>
+        </a><a class="group flex flex-col items-center" href="#">
+          <div
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-gray-200 group-hover:border-[#2d9494] shadow-sm flex items-center justify-center p-2 transition duration-300 overflow-hidden">
+            <img alt="Wellness &amp; Living"
+              class="w-full h-full object-contain group-hover:scale-110 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1U0mayIM6bh0X6iqhLJ0-NbyMFHFZ2i0yq1CA12QVgwec3MLmg64AzzbSZElr7Ft8-n0gxj9TjClbgNvXT7Rcv8ekrqWiUdl2vGigWSQjjkBOBq9IMj_-tx65G50OKpzDT7Ya9F8eFkk1X_jQ5FoCs8VtnV4hj2KPrZnC6WjT6eH_ym6EvfDEZ_Ms9b0Nr5B0MDnaZC-45q_2uVqtL_EzaZ06ZCRDxwARWjsAP-FdruLfz0hQPOZSnppbs">
+          </div><span
+            class="text-xs sm:text-sm font-semibold text-gray-700 mt-3 group-hover:text-[#2d9494] transition line-clamp-1">Wellness
+            &amp; Living</span>
+        </a></div>
+    </section>
+    <!-- END: CircularCategoryHub -->
+
+    <!-- BEGIN: TrendsAndIdeasSection -->
+    <section class="py-2" data-purpose="trends-and-ideas">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">Living &amp; Trends by Official Brands</h2>
+          <p class="text-xs sm:text-sm text-gray-500">Curated living spaces and contemporary essentials for modern
+            homes.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4"><!-- Trend 1: Curated by Habitt -->
+        <a class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-gray-200 shadow-xs" href="#"><img
+            alt="Curated Bedroom Set &amp; Living Trends"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYATh_YBXjTO2uVVmFsjV9lhZY9c2ALVj8dd7XrpuTheDTFrndZmY4583IEuX7M4PxlecSTf2c6bsnrv2xwHHOwtq79ntEPCMYo9n106a38zRn4XHgbnrRUDtJ8Njy10Z8ONkhhulWF9Ptk_Ml60We6rKo5MUNepanMmc1zbPZ6v0VvzycRoqnCdtF3fG9I9Q1iHUcePU6hHs8vUyy9NRj5MRwOm6D8bKK8fcQ1tF-RnWk1jLbfFp6gRz9sYlMxhjGOdE">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1.5">
+            <p class="text-sm font-bold text-white group-hover:text-teal-200 transition line-clamp-2">Curated by Habitt
+            </p>
+            <div class="flex items-center gap-1.5 mt-0.5"><span
+                class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-2xs"><svg
+                  class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                  <path clip-rule="evenodd"
+                    d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    fill-rule="evenodd"></path>
+                </svg>Official&nbsp; Store</span></div>
+          </div>
+        </a>
+        <!-- Trend 2: Curated by Sereno Life -->
+        <a class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-gray-200 shadow-xs" href="#"><img
+            alt="Curated by Sereno Life - Luxury Massage Chairs"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgfKcaVM8Sbw0_zIZ2Ww04ZcZBo74lG38zrTINZcK9wmGo4vYO-MSX2q6C8FtxshnlTT05dJW69Ryc8bY9pgfszhNdfg5g9zoOCOUUpH_aXUHkWwrViEXIDKhA7bfbVsKo-uCdHiOJ4MG5OmprDxqJfqV2pnXlAbaWluzEfa0a20mM8AIyqASby4x3AIr2Ex78T8_Lvsaqvej-hWZ8GLBWuf_J1SYqv0kfjyDExy1RzeLXxtyRUgcEERfUbtka3SrvpVk">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1.5">
+            <p class="text-sm font-bold text-white group-hover:text-teal-200 transition line-clamp-2">Curated by Sereno
+              Life</p>
+            <div class="flex items-center gap-1.5 mt-0.5"><span
+                class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-2xs"><svg
+                  class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                  <path clip-rule="evenodd"
+                    d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    fill-rule="evenodd"></path>
+                </svg>Official Store</span></div>
+          </div>
+        </a>
+        <!-- Trend 3: Curated by Diamond Supreme Foam -->
+        <a class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-gray-200 shadow-xs" href="#"><img
+            alt="Curated by Diamond" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCypDxH05oYtwOZj76Ltiw7E1O18pts0kAxOtmTWr8M59Q5hixAo2PLN7WukCYpMptAG2e9CLSN99YnU8B5bvLzSeIqUk91dBkINDWvvCnGd407z1IS8awh7J5bevznxxrDZLav1z72YBxvOj_DeKJIael2NIJSJV6FlXmL_sjb89E4Hap_jmQZOe7qrD6jgTJeY9c9DrqOaIWt_ZgXQABpSFdV7J6kDEdHBuVXcOXuv1AesOkpIfYj6uf67t3npezfqE">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1.5">
+            <p class="text-sm font-bold text-white group-hover:text-teal-200 transition line-clamp-2">Curated by Diamond
+              Supreme Foam</p>
+            <div class="flex items-center gap-1.5 mt-0.5"><span
+                class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-2xs"><svg
+                  class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                  <path clip-rule="evenodd"
+                    d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    fill-rule="evenodd"></path>
+                </svg>Official Store</span></div>
+          </div>
+        </a>
+        <!-- Trend 4: Modern Home Appliances &amp; Cleaning -->
+        <a class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-gray-200 shadow-xs" href="#"><img
+            alt="Curated by Ziewnic Solar Energy"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            src="https://img.drz.lazcdn.com/static/pk/p/39d66e7e7e12dcd68cda0ac51a840e65.jpg_720x720q80.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1.5">
+            <p class="text-sm font-bold text-white group-hover:text-teal-200 transition line-clamp-2">Curated By Ziewnic
+              Solar Energy</p>
+            <div class="flex items-center gap-1.5 mt-0.5"><span
+                class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-2xs"><svg
+                  class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                  <path clip-rule="evenodd"
+                    d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    fill-rule="evenodd"></path>
+                </svg>Official Flagship Store</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+    <!-- END: TrendsAndIdeasSection -->
+
+    <!-- BEGIN: GiftsForEveryBudget -->
+    <div class="border-2 border-dashed border-[#2d9494] rounded-2xl p-6 sm:p-8 bg-[#fdfefe]">
+      <div class="text-center max-w-2xl mx-auto mb-6"><span
+          class="text-xs font-extrabold uppercase tracking-widest text-[#2d9494] bg-teal-50 border border-teal-200 px-3 py-1 rounded-full inline-flex items-center gap-1.5 shadow-2xs">✦
+          EXCLUSIVE COMPLIMENTARY OFFERS</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-2 font-serif">Free Gift on Exclusive Products
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">Shop selected flagship electronics,
+          appliances, and luxury essentials to receive premium complimentary gifts with every order.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Apple iPhone 14 Pro"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://applemac.pk/public/uploads/products/org/1689427412.png"></div>
+          <div class="mb-1.5"></div>
+          <p class="text-xs font-semibold text-gray-800 line-clamp-1">Apple iPhone 14 Pro 128GB</p>
+          <div class="flex items-baseline gap-1 mt-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              199,999</span><span class="text-[11px] text-gray-400 line-through">Rs. 245,000</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="TCL 55 Inch 4K UHD QLED Smart TV"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://mns.com.pk/wp-content/uploads/2025/04/55TC6.webp"></div>
+          <div class="mb-1.5"></div>
+          <p class="text-xs font-semibold text-gray-800 line-clamp-1">TCL 55 Inch 4K UHD QLED Smart TV</p>
+          <div class="flex items-baseline gap-1 mt-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              128,399</span><span class="text-[11px] text-gray-400 line-through">Rs. 146,999</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Breville Barista Espresso Machine"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx2sAAKKPUwcOyyv9Rhosz13Tnv9L2jJFOjAU4aCzaFA&s=10">
+          </div>
+          <div class="mb-1.5"><span
+              class="inline-block text-[10px] font-bold text-teal-800 bg-teal-50 border border-teal-200 rounded px-1.5 py-0.5">🎁
+              Free Milk Pitcher &amp; Beans</span></div>
+          <p class="text-xs font-semibold text-gray-800 line-clamp-1">Breville Barista Espresso Machine</p>
+          <div class="flex items-baseline gap-1 mt-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              84,999</span><span class="text-[11px] text-gray-400 line-through">Rs. 99,000</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Chef IQ Smart Air Fryer &amp; Toaster"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://m.media-amazon.com/images/I/81S9f9vkZ9L._AC_SX569_.jpg"></div>
+          <div class="mb-1.5"><span
+              class="inline-block text-[10px] font-bold text-teal-800 bg-teal-50 border border-teal-200 rounded px-1.5 py-0.5">🎁
+              Free 4-Pc Silicone Cookware Set</span></div>
+          <p class="text-xs font-semibold text-gray-800 line-clamp-1">Chef IQ Smart Air Fryer &amp; Toaster</p>
+          <div class="flex items-baseline gap-1 mt-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              24,999</span><span class="text-[11px] text-gray-400 line-through">Rs. 38,000</span></div>
+        </div>
+      </div>
+    </div>
+    </section>
+    <!-- END: GiftsForEveryBudget -->
+
+    <section
+      class="rounded-2xl overflow-hidden shadow-lg border border-teal-700/50 bg-[#2d9494] my-6 text-white relative"
+      data-purpose="flash-deals-carousel">
+      <div class="bg-[#1b4242] py-3.5 px-4 border-b border-teal-800/60">
+        <div
+          class="max-w-[1400px] mx-auto flex items-center justify-between overflow-x-auto custom-scrollbar whitespace-nowrap gap-4 px-2">
+          <div
+            class="flex items-center gap-1.5 text-[#fff200] font-black text-sm tracking-wider uppercase flex-shrink-0">
+            <span class="">⚡</span><span class="">24 HRS ONLY</span>
+          </div>
+          <div
+            class="hidden sm:flex items-center gap-1.5 text-[#fff200] font-black text-sm tracking-wider uppercase flex-shrink-0">
+            <span class="">⚡</span><span class="">24 HRS ONLY</span>
+          </div>
+          <div class="flex items-center justify-center flex-shrink-0 mx-2"><a href="#"
+              class="inline-flex items-center gap-2 text-white font-extrabold text-2xl md:text-3xl tracking-tight lowercase hover:opacity-90 transition-opacity"><span
+                class="">⚡</span><span class="">flash deals</span><span
+                class="w-7 h-7 rounded-full bg-[#fff200] text-[#1b4242] inline-flex items-center justify-center text-sm font-black">➔</span></a>
+          </div>
+          <div
+            class="hidden sm:flex items-center gap-1.5 text-[#fff200] font-black text-sm tracking-wider uppercase flex-shrink-0">
+            <span class="">⚡</span><span class="">24 HRS ONLY</span>
+          </div>
+          <div
+            class="flex items-center gap-1.5 text-[#fff200] font-black text-sm tracking-wider uppercase flex-shrink-0">
+            <span class="">⚡</span><span class="">24 HRS ONLY</span>
+          </div>
+        </div>
+      </div>
+      <div class="relative p-4 md:p-6"><button aria-label="Previous deals"
+          class="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white text-gray-700 shadow-lg flex items-center justify-center border border-gray-200 hover:bg-gray-50 hover:scale-105 transition"><svg
+            class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+          </svg></button><button aria-label="Next deals"
+          class="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white text-[#206060] shadow-lg flex items-center justify-center border-2 border-[#2d9494] hover:bg-gray-50 hover:scale-105 transition"><svg
+            class="w-5 h-5 text-[#206060]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+          </svg></button>
+        <div class="flex gap-3.5 overflow-x-auto custom-scrollbar pb-2 px-6 items-stretch"><!-- Product 1: PS5 Slim -->
+          <div
+            class="min-w-[210px] sm:min-w-[220px] max-w-[230px] flex-shrink-0 bg-white rounded-xl overflow-hidden flex flex-col justify-between shadow-md text-gray-900 border border-teal-100">
+            <div class="p-2.5 flex-1 flex flex-col">
+              <div class="relative aspect-square rounded-lg overflow-hidden bg-gray-50 mb-2 border border-gray-100"><img
+                  src="https://lh3.googleusercontent.com/aida/AEtjO1VEgeeDKT20VO7lS-MskqKhxu_I9sHF82EBkLOjzEytwMAw-evM8akFamUTbJibFnmrV_1geWeHs6TS4hG4ItbYijvfEjXrzb2wsdzIJgPyicHHffOK9ODj6Un_s6-kamFgTu6YN88ASbxy7SdsAhNZIU3prx4HlnPbAeSW9zxr0EwpUD6fckkU43mJ5a2-PuxLkhAi6DSZ98PgxnbbdAvpltTHtLZZARqDct1qvwwu_xkS9I71Te6qwBk"
+                  alt="Sony PlayStation 5 Slim Console" class="w-full h-full object-contain p-2"><button
+                  class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/90 hover:bg-white text-gray-700 hover:text-[#2d9494] flex items-center justify-center shadow-xs text-xs">♡</button><span
+                  class="absolute bottom-0 left-0 bg-[#2d9494] text-white font-extrabold text-[10px] px-2 py-0.5 rounded-tr">Flash
+                  Deal</span></div>
+              <h4 class="text-xs font-semibold text-gray-900 line-clamp-2 leading-snug min-h-[32px]">Sony PlayStation 5
+                Slim Console (1TB SSD)</h4>
+            </div>
+
+            <div class="bg-[#294973] text-white p-2.5 rounded-b-xl flex flex-col gap-1 border-t border-[#294973]">
+              <div class="flex items-baseline gap-1.5 justify-between">
+                <span class="text-lg font-extrabold leading-tight text-white">Rs. 174,999</span>
+                <span class="text-[11px] text-white/80 line-through">Rs. 215,000</span>
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <span
+                  class="text-[10px] font-black text-[#fff200] bg-black/40 px-1.5 py-0.5 rounded leading-none uppercase tracking-wide">19%
+                  OFF</span>
+                <span class="text-[10px] text-white font-bold leading-tight flex items-center gap-1">
+                  <span class="text-[#fff200]">⏱</span> Ends in 14:22:45
+                </span>
+              </div>
+            </div>
+
+          </div><!-- Product 2: iPhone 14 Pro -->
+          <div
+            class="min-w-[210px] sm:min-w-[220px] max-w-[230px] flex-shrink-0 bg-white rounded-xl overflow-hidden flex flex-col justify-between shadow-md text-gray-900 border border-teal-100">
+            <div class="p-2.5 flex-1 flex flex-col">
+              <div class="relative aspect-square rounded-lg overflow-hidden bg-gray-50 mb-2 border border-gray-100"><img
+                  src="https://lh3.googleusercontent.com/aida/AEtjO1VMTRvibDioOH92zvtA0Sv4mcbUP0nNK8p-M_YZ0UKOJg3xH2t5fAe3LhdxS1DH4ZfRcL0yLpdQrZ5o0mVp7-fz7T38tA6MMDjqzXtaFhGUevyubJmJqFslZP_UnF58c5mKV9AjHX5ZnOyIKsoykfZU1ysEjjVqGVf4WNC5JeTI0wqqE8PZmin9i_Ac0jaKa7SbPys6f7VQ1dmw_sowHzVyS_V7f1wA0VmARrTMZTcnAdSaXklxejCeMpA"
+                  alt="Apple iPhone 14 Pro 128GB" class="w-full h-full object-contain p-2"><button
+                  class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/90 hover:bg-white text-gray-700 hover:text-[#2d9494] flex items-center justify-center shadow-xs text-xs">♡</button><span
+                  class="absolute bottom-0 left-0 bg-[#2d9494] text-white font-extrabold text-[10px] px-2 py-0.5 rounded-tr">Flash
+                  Deal</span></div>
+              <h4 class="text-xs font-semibold text-gray-900 line-clamp-2 leading-snug min-h-[32px]">Apple iPhone 14 Pro
+                128GB Deep Purple</h4>
+            </div>
+            <div class="bg-[#294973] text-white p-2.5 rounded-b-xl flex flex-col gap-1 border-t border-[#294973]">
+              <div class="flex items-baseline gap-1.5 justify-between"><span
+                  class="text-lg font-extrabold leading-tight text-white">Rs. 385,000</span><span
+                  class="text-[11px] text-white/80 line-through">Rs. 435,000</span></div>
+              <div class="flex items-center justify-between gap-1"><span
+                  class="text-[10px] font-black text-[#fff200] bg-black/40 px-1.5 py-0.5 rounded leading-none uppercase tracking-wide">12%
+                  OFF</span><span class="text-[10px] text-white font-bold leading-tight flex items-center gap-1"><span
+                    class="text-[#fff200]">⏱</span> Ends in 18:05:12</span></div>
+            </div>
+          </div><!-- Product 3: 4K Smart TV -->
+          <div
+            class="min-w-[210px] sm:min-w-[220px] max-w-[230px] flex-shrink-0 bg-white rounded-xl overflow-hidden flex flex-col justify-between shadow-md text-gray-900 border border-teal-100">
+            <div class="p-2.5 flex-1 flex flex-col">
+              <div class="relative aspect-square rounded-lg overflow-hidden bg-gray-50 mb-2 border border-gray-100"><img
+                  src="https://lh3.googleusercontent.com/aida/AEtjO1XT4pLPSrFtSg_6bkk88Cj3yDpfXVIhBnW6BoA6A0K5niHuRILURxYq9pj653nNL4G2TIc0cMAn_k7dD6Pi092OpTJzCHjjgN0zFiwUp0gYyYuQw4u9RpC-rzfrIhhdKHBwmTvQfqemyUBW1dT9Uua32PdnsNcER9lcgtcMUREK5ITyRA2f-AloD8tKON6FV5EiV5atTRBadGEKAeNFWXQOH69PbnoCAqxhhhvWy6MB5uaoCwfYr12tUpk"
+                  alt="Frameless 4K Smart LED TV" class="w-full h-full object-contain p-2"><button
+                  class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/90 hover:bg-white text-gray-700 hover:text-[#2d9494] flex items-center justify-center shadow-xs text-xs">♡</button><span
+                  class="absolute bottom-0 left-0 bg-[#2d9494] text-white font-extrabold text-[10px] px-2 py-0.5 rounded-tr">Flash
+                  Deal</span></div>
+              <h4 class="text-xs font-semibold text-gray-900 line-clamp-2 leading-snug min-h-[32px]">TCL 55-Inch 4K UHD
+                Frameless Smart TV</h4>
+            </div>
+            <div class="bg-[#294973] text-white p-2.5 rounded-b-xl flex flex-col gap-1 border-t border-[#294973]">
+              <div class="flex items-baseline gap-1.5 justify-between"><span
+                  class="text-lg font-extrabold leading-tight text-white">Rs. 119,999</span><span
+                  class="text-[11px] text-white/80 line-through">Rs. 154,000</span></div>
+              <div class="flex items-center justify-between gap-1"><span
+                  class="text-[10px] font-black text-[#fff200] bg-black/40 px-1.5 py-0.5 rounded leading-none uppercase tracking-wide">22%
+                  OFF</span><span class="text-[10px] text-white font-bold leading-tight flex items-center gap-1"><span
+                    class="text-[#fff200]">⏱</span> Ends in 09:41:20</span></div>
+            </div>
+          </div><!-- Product 4: Espresso Coffee Maker -->
+          <div
+            class="min-w-[210px] sm:min-w-[220px] max-w-[230px] flex-shrink-0 bg-white rounded-xl overflow-hidden flex flex-col justify-between shadow-md text-gray-900 border border-teal-100">
+            <div class="p-2.5 flex-1 flex flex-col">
+              <div class="relative aspect-square rounded-lg overflow-hidden bg-gray-50 mb-2 border border-gray-100"><img
+                  src="https://lh3.googleusercontent.com/aida/AEtjO1V8VENZznJVmhHEJ4eSFH_yigNvMZFCmHtVlpzA0Z0MbWfHpru4npD251VGnEHEiBUuyv-2xkJXnDR5MVJ1MCVBW_9qF--GRyUFtjCQXtKSmzOaGiTGLpGyG-y2gGPFoczDy7Af3Tp98InXn2eWmR3IzadjFtuynovrYWDHRXh0DTRczfEt3tno4EtIHTy3HymbZDTr24ZuBgBOinDU6_zPvB3k64HvNqT3IsSf2YhAAtb4lgyI7R3IvWsa"
+                  alt="De'Longhi Barista Espresso Maker" class="w-full h-full object-contain p-2"><button
+                  class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/90 hover:bg-white text-gray-700 hover:text-[#2d9494] flex items-center justify-center shadow-xs text-xs">♡</button><span
+                  class="absolute bottom-0 left-0 bg-[#2d9494] text-white font-extrabold text-[10px] px-2 py-0.5 rounded-tr">Flash
+                  Deal</span></div>
+              <h4 class="text-xs font-semibold text-gray-900 line-clamp-2 leading-snug min-h-[32px]">De'Longhi Barista
+                Espresso Coffee Maker</h4>
+            </div>
+            <div class="bg-[#294973] text-white p-2.5 rounded-b-xl flex flex-col gap-1 border-t border-[#294973]">
+              <div class="flex items-baseline gap-1.5 justify-between"><span
+                  class="text-lg font-extrabold leading-tight text-white">Rs. 58,900</span><span
+                  class="text-[11px] text-white/80 line-through">Rs. 72,000</span></div>
+              <div class="flex items-center justify-between gap-1"><span
+                  class="text-[10px] font-black text-[#fff200] bg-black/40 px-1.5 py-0.5 rounded leading-none uppercase tracking-wide">18%
+                  OFF</span><span class="text-[10px] text-white font-bold leading-tight flex items-center gap-1"><span
+                    class="text-[#fff200]">⏱</span> Ends in 16:15:50</span></div>
+            </div>
+          </div><!-- Product 5: Digital Air Fryer -->
+          <div
+            class="min-w-[210px] sm:min-w-[220px] max-w-[230px] flex-shrink-0 bg-white rounded-xl overflow-hidden flex flex-col justify-between shadow-md text-gray-900 border border-teal-100">
+            <div class="p-2.5 flex-1 flex flex-col">
+              <div class="relative aspect-square rounded-lg overflow-hidden bg-gray-50 mb-2 border border-gray-100"><img
+                  src="https://lh3.googleusercontent.com/aida/AEtjO1WtLnT_SItpSpAoyM7wCRhR1cvQImuHjSA8PESNmkvj5xv1SkjZtyK1wp70Q8LAS_s5ZawjBDwNxNVFGDTz2x9hpewdy8_cotEeoHfqkbCJiaomfeBQ4CTTCQW3B-S_6lfxmrm9dCbEIvE_yCT3v7XpGH6IEkRCxsUjt97Wvt2mQ2U3fDghrLBPeAMs_DZ7Cnif5L6hUKFnWIAELTS4Uwk_zTzgnG4269NG69FusiYcH1_rLqX2qUf-iJU"
+                  alt="Chef IQ Digital Air Fryer 6L" class="w-full h-full object-contain p-2"><button
+                  class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/90 hover:bg-white text-gray-700 hover:text-[#2d9494] flex items-center justify-center shadow-xs text-xs">♡</button><span
+                  class="absolute bottom-0 left-0 bg-[#2d9494] text-white font-extrabold text-[10px] px-2 py-0.5 rounded-tr">Flash
+                  Deal</span></div>
+              <h4 class="text-xs font-semibold text-gray-900 line-clamp-2 leading-snug min-h-[32px]">Chef IQ Digital
+                Touchscreen Air Fryer 6L</h4>
+            </div>
+            <div class="bg-[#294973] text-white p-2.5 rounded-b-xl flex flex-col gap-1 border-t border-[#294973]">
+              <div class="flex items-baseline gap-1.5 justify-between"><span
+                  class="text-lg font-extrabold leading-tight text-white">Rs. 22,999</span><span
+                  class="text-[11px] text-white/80 line-through">Rs. 30,500</span></div>
+              <div class="flex items-center justify-between gap-1"><span
+                  class="text-[10px] font-black text-[#fff200] bg-black/40 px-1.5 py-0.5 rounded leading-none uppercase tracking-wide">25%
+                  OFF</span><span class="text-[10px] text-white font-bold leading-tight flex items-center gap-1"><span
+                    class="text-[#fff200]">⏱</span> Ends in 11:50:30</span></div>
+            </div>
+          </div><!-- Product 6: RGB Gaming Mouse -->
+          <div
+            class="min-w-[210px] sm:min-w-[220px] max-w-[230px] flex-shrink-0 bg-white rounded-xl overflow-hidden flex flex-col justify-between shadow-md text-gray-900 border border-teal-100">
+            <div class="p-2.5 flex-1 flex flex-col">
+              <div class="relative aspect-square rounded-lg overflow-hidden bg-gray-50 mb-2 border border-gray-100"><img
+                  src="https://lh3.googleusercontent.com/aida/AEtjO1W2CiPEzM_7UWcxmWFKir_M20rnwm-Myw4osD6QCugiBDX3ECxZjGnFBJ5wGUuMhlrNHpaWVJv5vyukMhTQTYD60GDeBfrX5FCOyRlREtDsrXJYjBr0TnnMY_e-y-zmIsCNlaeVHEmJE9a71kqZE8FtaLq1Rgle9xDsMfOynFFc6QsJsjbifxxCR6U_OhCoVcxd79UX3naf_sw0galmaffTS82j0ax7du-A_5N9VLG8hZyZdNs06b0Z9X3D"
+                  alt="AuraCore Wireless RGB Gaming Mouse" class="w-full h-full object-contain p-2"><button
+                  class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/90 hover:bg-white text-gray-700 hover:text-[#2d9494] flex items-center justify-center shadow-xs text-xs">♡</button><span
+                  class="absolute bottom-0 left-0 bg-[#2d9494] text-white font-extrabold text-[10px] px-2 py-0.5 rounded-tr">Flash
+                  Deal</span></div>
+              <h4 class="text-xs font-semibold text-gray-900 line-clamp-2 leading-snug min-h-[32px]">AuraCore Pro
+                Wireless RGB Gaming Mouse</h4>
+            </div>
+            <div class="bg-[#294973] text-white p-2.5 rounded-b-xl flex flex-col gap-1 border-t border-[#294973]">
+              <div class="flex items-baseline gap-1.5 justify-between"><span
+                  class="text-lg font-extrabold leading-tight text-white">Rs. 8,499</span><span
+                  class="text-[11px] text-white/80 line-through">Rs. 12,000</span></div>
+              <div class="flex items-center justify-between gap-1"><span
+                  class="text-[10px] font-black text-[#fff200] bg-black/40 px-1.5 py-0.5 rounded leading-none uppercase tracking-wide">29%
+                  OFF</span><span class="text-[10px] text-white font-bold leading-tight flex items-center gap-1"><span
+                    class="text-[#fff200]">⏱</span> Ends in 22:18:04</span></div>
+            </div>
+          </div><!-- Product 7: Room Space Heater -->
+          <div
+            class="min-w-[210px] sm:min-w-[220px] max-w-[230px] flex-shrink-0 bg-white rounded-xl overflow-hidden flex flex-col justify-between shadow-md text-gray-900 border border-teal-100">
+            <div class="p-2.5 flex-1 flex flex-col">
+              <div class="relative aspect-square rounded-lg overflow-hidden bg-gray-50 mb-2 border border-gray-100"><img
+                  src="https://lh3.googleusercontent.com/aida/AEtjO1XQnd8bc7SYgGMrTQEdOrC822ggatSTmBswx-GHHD7u3InF3ekU1hV_eP-0cr2Xw-9Ti18JttBHAhJoMoHdpKOs4v6GwI6hKWWJjYCSm7TXJSOG6P8UK00dCXSQ_x0i0QWu2CkwOhjpjxlywZXUEFlUtiJlOUqQGv5bj5xXhJoachlStamkiyArPvBxfxRMmGlYYdr3skAP2INbD1--QOGok61BAUuZM0E3mbUnMmkmosVr_qax2wpJiYw"
+                  alt="Aura Ceramic Tower Room Heater" class="w-full h-full object-contain p-2"><button
+                  class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/90 hover:bg-white text-gray-700 hover:text-[#2d9494] flex items-center justify-center shadow-xs text-xs">♡</button><span
+                  class="absolute bottom-0 left-0 bg-[#2d9494] text-white font-extrabold text-[10px] px-2 py-0.5 rounded-tr">Flash
+                  Deal</span></div>
+              <h4 class="text-xs font-semibold text-gray-900 line-clamp-2 leading-snug min-h-[32px]">Aura Ceramic
+                Oscillating Tower Room Heater</h4>
+            </div>
+            <div class="bg-[#294973] text-white p-2.5 rounded-b-xl flex flex-col gap-1 border-t border-[#294973]">
+              <div class="flex items-baseline gap-1.5 justify-between"><span
+                  class="text-lg font-extrabold leading-tight text-white">Rs. 16,500</span><span
+                  class="text-[11px] text-white/80 line-through">Rs. 24,000</span></div>
+              <div class="flex items-center justify-between gap-1"><span
+                  class="text-[10px] font-black text-[#fff200] bg-black/40 px-1.5 py-0.5 rounded leading-none uppercase tracking-wide">31%
+                  OFF</span><span class="text-[10px] text-white font-bold leading-tight flex items-center gap-1"><span
+                    class="text-[#fff200]">⏱</span> Ends in 07:12:49</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4" data-purpose="thanksgiving-seasonal-banner">
+      <a href="./curation.html" aria-label="Explore the Winter Heating collection"
+        class="block rounded-2xl overflow-hidden bg-[#faf4ec] border border-[#e8d7c3] p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="max-w-md"><span class="text-[#2d9494] font-extrabold text-xs uppercase tracking-wider">Winter Warmth
+            Essentials</span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-gray-900 mt-1">Beat the Chill: Winter Heating Shop
+          </h2>
+          <p class="text-sm text-gray-600 mt-2">Stay warm all season with energy-efficient electric, ceramic, and
+            oil-filled room heaters.</p>
+          <span class="inline-flex items-center gap-1 text-sm font-bold text-[#206060] hover:text-[#2d9494] mt-4">
+            Explore Room Heaters →
+          </span>
+        </div>
+        <div class="rounded-xl overflow-hidden shadow-md max-w-lg">
+          <img alt="Modern ceramic tower electric space heater actively warming a stylish contemporary living room"
+            class="w-full h-auto object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_pSCxak1Ct0sdIUiQjHu1XdkS7al3CzwD7w4LB1Plm3tXEtH4YDMiSNwIDBMI2cACAklAJ9pUeioRbnOHu5SIgCiAzm75iNQBsieRnA5UerjYF6PIi0qYjutKVdrzAZ3AorxV009MONpU4aGE9oWzQkP0U4wqurStC55SL6s9rhJsXnSw4gYhXQlTSiZ5gZRoAt4jvWD0CXrXxA1azyLxrqqNKkistdXxQRg1Vym5jNi4ZwUYq2xeiQ">
+        </div>
+      </a>
+
+      <!-- BEGIN: TrendingProductsRow -->
+      <section class="py-2" data-purpose="trending-products-slider">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">Trending Products</h2>
+            <p class="text-xs sm:text-sm text-gray-500">Popular items customers are adding to cart right now.</p>
+          </div>
+
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2"><img
+                alt="Xiaomi Redmi Note Smartphone"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+                src="https://images.samsung.com/is/image/samsung/assets/pk/s2602/pcd/smartphones/PF_Main-Category_Galaxy-Smartphone_176x176.png?$ORIGIN_PNG$"><span
+                class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Save
+                13%</span><button
+                class="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 hover:bg-white text-gray-600 shadow-xs"><svg
+                  class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg></button></div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Google Pixel 7A 128GB</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                132,500</span><span class="text-[10px] text-gray-400 line-through">Rs. 150,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by TechHub</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2"><img
+                alt="iPhone 14 Pro" class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5dHXLN9vuLWqjdJidqNGzBY1RBiwqJ4EhzAQ-XbFDMpjAqaxrBNDn34RqSWSGbqR354Q9e5ff0ZS9F2vItvOeJ-Oef7Hn-eo4YZIolRzSQg72EvEFjv9jOIwTd19DeLDTtW0XaYDdfX5MMwyR1Xey5gV8TDG14nrEykQ91eH9-D-YwXsBGNUQ9ejCE3ltAkItpxjHAoDsUYIMe1cW81XaDCY3Y0zqfhmnM2_58uERAK8fRjKAPBb02Q">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Apple iPhone 14 Pro</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                385,000</span><span class="text-[10px] text-gray-400 line-through">Rs. 415,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Apple Official Partner</div>
+            <div class="mt-1"><span
+                class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                  class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                  <path clip-rule="evenodd"
+                    d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    fill-rule="evenodd"></path>
+                </svg>Official Store</span></div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2"><img
+                alt="TCL 32S51K Smart TV"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcZnUFgsFFbDSHklxFBPYxGgkn2qGQJZWUiq_Zz3tdLnJWW3gkZY9YwctXJd-XhBEqtO5ktZdPzsX7GXiI7rAatxXzZPjRK7Q_N2eL9UTfx4rBn7ElYg-tfIr9e6o_D9hb_8ByfkEVWsgGDWsIcqR2BGUHy8jxn1eK8gMtCtHK0K2F4LVWeF1a3P2W-OUR2b8JJ8I4vhp8MYhs1UyJxZ3KphLfBqpU3KLKiF59LDRBKtksQBk382TNTQ">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">TCL 32S51K Frameless TV</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                44,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 55,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by TCL Flagship</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2"><img
+                alt="Ergonomic RGB Optical Gaming Mouse"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPDmBck69N_z38qd08ZJuMpK4DiSPhrJhdEepxedU84mUwUoYEoqAnsYWM-PbvDL5eFzPOKP7V2MadD6FbAKqVQp3WsCOnKaZPPbnZ32eqN4qKz0QZmfQ02k-d-qIGcMe-6QZPkEtI0pzt_zHHeiHqlFMHgKNIvhun2OF2xp158WtOeoW7JNLS7HCQvYDU1kRapIdMbyGRMUD0nG8urGNkfnlJFd_OoIyzmNASkhMy7fUNts-PhMPW_w">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">AuraCore Wireless RGB Gaming Mouse 16000 DPI</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                8,499</span><span class="text-[10px] text-gray-400 line-through">Rs. 12,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by TechHub Official</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2"><img
+                alt="Smart Digital Air Fryer" class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuARBl-hVw5Ve5rAD19_OFMPtWfILaHigC6qR92TpMRE8ujeIX5GO8jJVrrmqUus45uB0qfNtBucXzn20SYiEjj8VELxjAtuvHaD76Kktoc7flSBUqOv0YK5sZ32-DYoPbCV4emxOZb_CtjTidhGEMMZXVgsrjQyNewKWo1Sw_jwGzqTgJDdawD3MyWvp1SZ3p-nVvCFwtaekVpM8c600n4eXRAZQt1tIcV8BqmHjyOZKUo_fBJ10ESfKQ">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Xiaomi Smart Air Fryer Pro</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                24,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 31,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Xiaomi Official</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2"><img
+                alt="Commercial e-commerce espresso coffee maker machine on pure white background"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJbBlahRkNqG2zhd0oZi6vnEr00yqNM5tM5Y7APDjKXbUWcw9b1bhJo5sjfuFcre01myLmr2_K_CkB9_2snnHEWHQM3VJgUTn4Ch1t9IqjbnhhENNMUZAaY0-9FzRQ3Uc4EqLKdHu3QAYtfu--bVmdQOEHr5ORJmDcbV8S7UbcvzO09qo95JLbUqlEQR3Gw9pYzvQK6pQO378ye6GQgdcgjWmy1kgVijizthgap-B-u_pXdJaorm_xcQ">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">De'Longhi Espresso Maker</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                58,900</span><span class="text-[10px] text-gray-400 line-through">Rs. 72,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Shad Enterprises</div>
+          </div>
+        </div>
+      </section>
+      <!-- END: TrendingProductsRow -->
+
+      <!-- BEGIN: ExclusiveSavingsAndBargains -->
+      <section class="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs" data-purpose="member-savings-products">
+        <div class="flex flex-col md:flex-row md:items-end justify-between pb-4 mb-6 border-b border-gray-100 gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1"><span
+                class="text-xs font-extrabold uppercase tracking-widest text-[#2d9494] bg-teal-50 border border-teal-200 px-3 py-0.5 rounded-full inline-flex items-center gap-1 shadow-2xs">TOP
+                SELLING CATEGORY • AUTOMOTIVE</span></div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-gray-900">Top Selling Motor Bikes — Electric &amp;
+              Conventional Rides</h3>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">Discover Pakistan's leading electric bikes and conventional
+              motorbikes with 0% Noor Islamic financing up to 12 months.</p>
+          </div><a class="text-xs font-bold text-[#2d9494] hover:underline flex items-center gap-1 whitespace-nowrap"
+            href="#"><span class="">Explore All Motor Bikes</span> <span class="">→</span></a>
+        </div>
+        <div class="space-y-6">
+          <div class="relative rounded-xl overflow-hidden border border-teal-200/80 shadow-md group"><img
+              alt="Commercial showcase of Shaheen EV electric scooter and Staunch Adventure conventional motorbike in modern showroom"
+              class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-300"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0LpuGepBicrFQLpXqrNj-HINIoZrvq-9YaqClx2AQBE_MKE2eV7HijVGFsIqE-WJJ1Bk3WIcabsg3ZRJ7NSCj8lpO76KqTbMd46SnhBLM1R8EQsx7eSHhhFXBSx70K0YuI_ZVnO1DehUttIpJk-e_oCSQPWgGzz7GiojKYjpu5OKkrpnB02VGlSOvPV8xWlcRq_y9B4Okc8LWTmHj71rUxeBDm5U3wawmkK-zN4JyKoEXKXZ16oH2wA">
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+      <!-- END: ExclusiveSavingsAndBargains -->
+
+      <!-- BEGIN: IndoorDecorMarket -->
+      <section class="py-2" data-purpose="trending-products-slider-2">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">Most Viewed Products</h2>
+            <p class="text-xs sm:text-sm text-gray-500">Most viewed and highly explored products by shoppers right now.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+          <!-- Row 1 Item 1 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="Xiaomi Redmi Note Smartphone"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+                src="https://zellen.com.pk/assets/generated/pixel-7-pro.webp">
+              <span class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Save
+                13%</span>
+              <button
+                class="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 hover:bg-white text-gray-600 shadow-xs"><svg
+                  class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg></button>
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Google Pixel 7A 128GB</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                132,500</span><span class="text-[10px] text-gray-400 line-through">Rs. 150,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by TechHub</div>
+          </div>
+          <!-- Row 1 Item 2 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="iPhone 14 Pro" class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5dHXLN9vuLWqjdJidqNGzBY1RBiwqJ4EhzAQ-XbFDMpjAqaxrBNDn34RqSWSGbqR354Q9e5ff0ZS9F2vItvOeJ-Oef7Hn-eo4YZIolRzSQg72EvEFjv9jOIwTd19DeLDTtW0XaYDdfX5MMwyR1Xey5gV8TDG14nrEykQ91eH9-D-YwXsBGNUQ9ejCE3ltAkItpxjHAoDsUYIMe1cW81XaDCY3Y0zqfhmnM2_58uERAK8fRjKAPBb02Q">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Apple iPhone 14 Pro</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                385,000</span><span class="text-[10px] text-gray-400 line-through">Rs. 415,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Apple Official Partner</div>
+            <div class="mt-1"><span
+                class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                  class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                  <path clip-rule="evenodd"
+                    d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    fill-rule="evenodd"></path>
+                </svg>Official Store</span></div>
+          </div>
+          <!-- Row 1 Item 3 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="TCL 32S51K Smart TV"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcZnUFgsFFbDSHklxFBPYxGgkn2qGQJZWUiq_Zz3tdLnJWW3gkZY9YwctXJd-XhBEqtO5ktZdPzsX7GXiI7rAatxXzZPjRK7Q_N2eL9UTfx4rBn7ElYg-tfIr9e6o_D9hb_8ByfkEVWsgGDWsIcqR2BGUHy8jxn1eK8gMtCtHK0K2F4LVWeF1a3P2W-OUR2b8JJ8I4vhp8MYhs1UyJxZ3KphLfBqpU3KLKiF59LDRBKtksQBk382TNTQ">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">TCL 32S51K Frameless TV</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                44,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 55,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by TCL Flagship</div>
+          </div>
+          <!-- Row 1 Item 4 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="Ergonomic RGB Optical Gaming Mouse"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPDmBck69N_z38qd08ZJuMpK4DiSPhrJhdEepxedU84mUwUoYEoqAnsYWM-PbvDL5eFzPOKP7V2MadD6FbAKqVQp3WsCOnKaZPPbnZ32eqN4qKz0QZmfQ02k-d-qIGcMe-6QZPkEtI0pzt_zHHeiHqlFMHgKNIvhun2OF2xp158WtOeoW7JNLS7HCQvYDU1kRapIdMbyGRMUD0nG8urGNkfnlJFd_OoIyzmNASkhMy7fUNts-PhMPW_w">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">AuraCore Wireless RGB Mouse</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                8,499</span><span class="text-[10px] text-gray-400 line-through">Rs. 12,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by TechHub Official</div>
+          </div>
+          <!-- Row 1 Item 5 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="Smart Digital Air Fryer" class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuARBl-hVw5Ve5rAD19_OFMPtWfILaHigC6qR92TpMRE8ujeIX5GO8jJVrrmqUus45uB0qfNtBucXzn20SYiEjj8VELxjAtuvHaD76Kktoc7flSBUqOv0YK5sZ32-DYoPbCV4emxOZb_CtjTidhGEMMZXVgsrjQyNewKWo1Sw_jwGzqTgJDdawD3MyWvp1SZ3p-nVvCFwtaekVpM8c600n4eXRAZQt1tIcV8BqmHjyOZKUo_fBJ10ESfKQ">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Xiaomi Smart Air Fryer Pro</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                24,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 31,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Xiaomi Official</div>
+          </div>
+          <!-- Row 1 Item 6 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="Commercial e-commerce espresso coffee maker machine on pure white background"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJbBlahRkNqG2zhd0oZi6vnEr00yqNM5tM5Y7APDjKXbUWcw9b1bhJo5sjfuFcre01myLmr2_K_CkB9_2snnHEWHQM3VJgUTn4Ch1t9IqjbnhhENNMUZAaY0-9FzRQ3Uc4EqLKdHu3QAYtfu--bVmdQOEHr5ORJmDcbV8S7UbcvzO09qo95JLbUqlEQR3Gw9pYzvQK6pQO378ye6GQgdcgjWmy1kgVijizthgap-B-u_pXdJaorm_xcQ">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">De'Longhi Espresso Maker</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                58,900</span><span class="text-[10px] text-gray-400 line-through">Rs. 72,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Shad Enterprises</div>
+          </div>
+          <!-- Row 2 Item 1 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="Sony WH-1000XM5 Wireless Headphones"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIE_TCtw3wU9WpAXBst17P5SEj9kZ_UjUB5WOZcCM_5a_Y7rQMc7nYYyiJHGIxDHAKUnSm0WqjzVGOqRlX9Z-uUQWudIxKu3-5s6wx_I3XXVq7iYuE1chY-uZL5Eg2tw4upe8qdMcApdwzaKAynouhbe68zFNRiskkW2SqKOy_dU0sVnNDjzKH2ABBxZN4H-8qg0l5umZgM-0joOHsyLN5VFyr8MJawIWDlrjlATvsKW7sFXCaS7R3YQ">
+              <span class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Hot
+                Deal</span>
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Sony WH-1000XM5 Headphones</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                89,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 98,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Sony Pakistan</div>
+          </div>
+          <!-- Row 2 Item 2 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="AirPods Pro 2" class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&amp;fit=crop&amp;w=500&amp;q=80">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Apple AirPods Pro (2nd Gen)</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                62,500</span><span class="text-[10px] text-gray-400 line-through">Rs. 72,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by iShopping Certified</div>
+          </div>
+          <!-- Row 2 Item 3 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="Samsung B-Series Soundbar"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdFYkGPLD51IL_KmW4FxLw3Dm3sAPhEEpKew1Ggq-F3VntAkkOkjY-OAVkGNcos_ph5-4Wbvz9ILCVr65KSslroH_jpsNEDKihWfX8Tg1UATUEpzGVqDDe7l6dP6Ci8k8DSEUwo7MNbOI2zqSpJiCA4_4rdy0AdAhhUgLCCZ5JQfhEz5al5I4Nvf1FdSgkh8dpyQjqji_pltT3mTw_gFwMWOo8nZ5_ki301up5ouErE4EBMtdZi7NOxg">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Samsung Soundbar 2.1ch</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                48,000</span><span class="text-[10px] text-gray-400 line-through">Rs. 58,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Samsung Direct</div>
+          </div>
+          <!-- Row 2 Item 4 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="Apple iPad 10.9-inch 10th Gen 64GB"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&amp;fit=crop&amp;w=500&amp;q=80">
+              <span class="deal-badge text-[8px] px-1.5 py-0.5 rounded absolute top-2 left-2">Trending</span>
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Apple iPad 10.9-inch 64GB</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                109,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 125,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Mercantile Pakistan</div>
+          </div>
+          <!-- Row 2 Item 5 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="4K Smart Cinema Laser Projector"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2B67G6uUt9TC3JEaUa1n-4VcMWTeR-Wl6xyfpIRlJ9gB7hodc7YWsLQOBZkwpanxxfgh110qzXayZpRA42Y3Aa1M9r530zQXhZYOjWyJip8xgph2buSEg0gJk8aDXmmIZG2abd48lIsfJRtqH4spXl3-IIFlcJ3XYiEtlAbV4qrAaiyoYpzs68IJRi3DX2gk0mxn1tbUbjzG2VWN_jNKKU6UUQyCZKpirixDRuGqV7r8c_XAMC65sQw">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">4K Smart Cinema Laser Projector</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                195,000</span><span class="text-[10px] text-gray-400 line-through">Rs. 220,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by AYS Electronics</div>
+          </div>
+          <!-- Row 2 Item 6 -->
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="relative aspect-square rounded-lg bg-white border border-gray-100 overflow-hidden mb-2">
+              <img alt="Samsung Galaxy S24 Ultra"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://images.samsung.com/is/image/samsung/assets/pk/s2602/pcd/smartphones/PF_Main-Category_Galaxy-Smartphone_176x176.png?$ORIGIN_PNG$">
+            </div>
+            <p class="text-xs font-semibold text-gray-800 line-clamp-1">Samsung Galaxy S24 Ultra</p>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                399,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 430,000</span></div>
+            <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Samsung Pakistan</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BEGIN: DarkSeasonalSection -->
+      <section class="bg-teal-50 border border-teal-100 text-gray-900 rounded-2xl p-6 md:p-8 shadow-xs"
+        data-purpose="seasonal-dark-event">
+        <!-- Top banner title -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-gray-200 pb-5 mb-6 gap-3">
+          <div>
+            <span class="text-[#2d9494] font-bold uppercase text-xs tracking-wider">Electronics &amp; Gadgets</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">Next-Gen Tech &amp; Premium Audio</h2>
+
+          </div>
+
+        </div>
+        <!-- 6-Product Showcase Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-2 relative">
+              <img alt="Premium Over-Ear Headphones with Sculptural Teal Studio Backdrop"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIE_TCtw3wU9WpAXBst17P5SEj9kZ_UjUB5WOZcCM_5a_Y7rQMc7nYYyiJHGIxDHAKUnSm0WqjzVGOqRlX9Z-uUQWudIxKu3-5s6wx_I3XXVq7iYuE1chY-uZL5Eg2tw4upe8qdMcApdwzaKAynouhbe68zFNRiskkW2SqKOy_dU0sVnNDjzKH2ABBxZN4H-8qg0l5umZgM-0joOHsyLN5VFyr8MJawIWDlrjlATvsKW7sFXCaS7R3YQ">
+
+            </div>
+            <p class="text-xs font-medium text-gray-800 line-clamp-2">Sony WH-1000XM5 Wireless Headphones</p>
+            <div class="mt-auto pt-2">
+              <div class="flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs. 89,999</span>
+              </div>
+              <div class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 font-medium"><span
+                  class="truncate">Sony Pakistan</span></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-2 relative">
+              <img alt="AirPods Pro 2" class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&amp;fit=crop&amp;w=500&amp;q=80">
+
+            </div>
+            <p class="text-xs font-medium text-gray-800 line-clamp-2">Apple AirPods Pro (2nd Gen) USB-C</p>
+            <div class="mt-auto pt-2">
+              <div class="flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                  62,500</span><span class="text-[10px] text-gray-400 line-through">Rs. 72,000</span></div>
+              <div class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 font-medium"><span
+                  class="truncate">iShopping Certified</span></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-2 relative">
+              <img alt="MacBook Air M2" class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&amp;fit=crop&amp;w=500&amp;q=80">
+            </div>
+            <p class="text-xs font-medium text-gray-800 line-clamp-2">Apple MacBook Air M2 13-inch 256GB</p>
+            <div class="mt-auto pt-2">
+              <div class="flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                  289,000</span><span class="text-[10px] text-gray-400 line-through">Rs. 315,000</span></div>
+              <div class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 font-medium"><span
+                  class="truncate">Apple Authorized&nbsp;</span></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-2 relative">
+              <img alt="Samsung B-Series Soundbar"
+                class="w-full h-full object-contain p-2 group-hover:scale-105 transition"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdFYkGPLD51IL_KmW4FxLw3Dm3sAPhEEpKew1Ggq-F3VntAkkOkjY-OAVkGNcos_ph5-4Wbvz9ILCVr65KSslroH_jpsNEDKihWfX8Tg1UATUEpzGVqDDe7l6dP6Ci8k8DSEUwo7MNbOI2zqSpJiCA4_4rdy0AdAhhUgLCCZ5JQfhEz5al5I4Nvf1FdSgkh8dpyQjqji_pltT3mTw_gFwMWOo8nZ5_ki301up5ouErE4EBMtdZi7NOxg">
+            </div>
+            <p class="text-xs font-medium text-gray-800 line-clamp-2">Samsung B-Series Dolby Soundbar 2.1ch</p>
+            <div class="mt-auto pt-2">
+              <div class="flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs. 48,000</span>
+              </div>
+              <div class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 font-medium">
+                <div class="flex items-center flex-wrap gap-1"><span class="truncate">Samsung Direct</span><span
+                    class="text-gray-400 text-[10px]">•</span><span
+                    class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                      class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                      <path clip-rule="evenodd"
+                        d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        fill-rule="evenodd"></path>
+                    </svg>Official Store</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-2 relative">
+              <img alt="iPad 10th Gen" class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&amp;fit=crop&amp;w=500&amp;q=80">
+            </div>
+            <p class="text-xs font-medium text-gray-800 line-clamp-2">Apple iPad 10.9-inch 10th Gen 64GB</p>
+            <div class="mt-auto pt-2">
+              <div class="flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+                  109,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 125,000</span></div>
+              <div class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 font-medium"><span
+                  class="truncate">&nbsp;Mercantile Pakistan</span></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group">
+            <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-2 relative">
+              <img alt="4K Smart Cinema Laser Projector"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2B67G6uUt9TC3JEaUa1n-4VcMWTeR-Wl6xyfpIRlJ9gB7hodc7YWsLQOBZkwpanxxfgh110qzXayZpRA42Y3Aa1M9r530zQXhZYOjWyJip8xgph2buSEg0gJk8aDXmmIZG2abd48lIsfJRtqH4spXl3-IIFlcJ3XYiEtlAbV4qrAaiyoYpzs68IJRi3DX2gk0mxn1tbUbjzG2VWN_jNKKU6UUQyCZKpirixDRuGqV7r8c_XAMC65sQw">
+            </div>
+            <p class="text-xs font-medium text-gray-800 line-clamp-2">4K Smart Cinema Laser Projector</p>
+            <div class="mt-auto pt-2">
+              <div class="flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs. 195,000</span>
+              </div>
+              <div class="mt-1 flex items-center gap-1 text-[11px] text-gray-500 font-medium"><span class="truncate">AYS
+                  Electronics</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Promotional Bottom Banner -->
+        <div class="mt-8 rounded-xl overflow-hidden relative shadow-md">
+          <img alt="Flagship Smartphones Showcase featuring iPhone 18 Pro and Premium Tech"
+            class="w-full h-48 sm:h-64 object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs4RznF5EdfpPAwBZ4KA3dV1WXtqLwRVL2FReDZo-eo2mSRME_-R_Z8CGcI2jWNXsWme3WBDZLc8F7sc62L9RqFe68J-dC9CW_PX27i75lWXw1HMNCcy7N1LHOgizlylxZa_2pHGkInQ86jmM4jYCeMSwRNi-vTwuZAar1CDMr9UOPcYJndIGLXpLe0_wjX2KrL5-2t3ux3shSFURGqo1VOfOjeifP8jqduxjcJYLwXYHnptjX-imRTA">
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-[#1b4e4e]/90 via-[#206060]/70 to-transparent flex items-center px-6 sm:px-12">
+            <div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">shop this welcome →</h3>
+              <p class="text-xs sm:text-sm text-teal-100 max-w-sm mt-1">Amazing Deals</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: DarkSeasonalSection -->
+
+      <section class="py-2" data-purpose="indoor-decor-market">
+        <!-- Title with holiday bow iconography -->
+        <div class="text-center mb-6"><span
+            class="text-xs font-bold uppercase tracking-widest text-[#2d9494] block">Curated Lifestyle &amp;
+            Wellness</span>
+          <h2 class="text-2xl sm:text-3xl font-serif font-bold text-gray-900 flex items-center justify-center gap-2">
+            <span class="">the curated lifestyle market</span></h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">Transform your lifestyle with luxury fragrances, precision
+            timepieces, and healthcare essentials.</p>
+        </div>
+        <!-- 3 Category visual cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <div
+            class="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-xs group flex flex-col justify-between">
+            <div
+              class="aspect-[4/3] overflow-hidden bg-gradient-to-r from-[#e6f4f4] to-teal-100/70 flex items-center justify-center relative">
+              <img alt="Designer Fragrance Perfume Bottles Collection"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300 drop-shadow-md"
+                src="https://i.postimg.cc/BvyxtwxD/Gemini-Generated-Image-942pw1942pw1942p.jpg"></div>
+            <div class="p-3 text-center bg-white border-t border-gray-100">
+              <p class="text-xs font-bold text-gray-900 group-hover:text-[#2d9494] transition">Luxury Fragrances &amp;
+                Perfumes from Rs. 8,500 →</p>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-xs group flex flex-col justify-between">
+            <div class="aspect-[4/3] overflow-hidden bg-white flex items-center justify-center relative"><img
+                alt="Luxury Chronograph Timepieces &amp; Watches"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300 drop-shadow-sm"
+                src="https://i.postimg.cc/50B61Ppt/Gemini-Generated-Image-ihmza2ihmza2ihmz.jpg"></div>
+            <div class="p-3 text-center bg-white border-t border-gray-100">
+              <p
+                class="text-xs font-bold text-gray-900 group-hover:text-[#2d9494] transition flex items-center justify-center gap-1.5">
+                <span class="">Luxury Chronographs &amp; Watches from Rs. 24,999</span><span
+                  class="text-gray-500 group-hover:text-[#2d9494] transition">→</span></p>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-xs group">
+            <div class="aspect-[4/3] overflow-hidden bg-gray-100"><img
+                alt="Healthcare Diagnostic Equipment - BP Monitor, Thermometer, Smart Scale, Stethoscope"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+                src="https://i.postimg.cc/zvgB08P3/Gemini-Generated-Image-s57drvs57drvs57d.jpg"></div>
+            <div class="p-3 text-center bg-white border-t border-gray-100">
+              <p class="text-xs font-bold text-gray-900 group-hover:text-[#2d9494] transition">Healthcare &amp;
+                Diagnostic Devices from Rs. 4,200 →</p>
+            </div>
+          </div>
+        </div>
+        <!-- Featured collection mini-row -->
+      </section>
+      <!-- END: IndoorDecorMarket -->
+
+      <!-- BEGIN: ShortcutToGoodStuffBanner -->
+      <section
+        class="rounded-2xl bg-gradient-to-r from-[#e6f4f4] via-[#f2faf9] to-[#ffffff] border border-teal-200 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs"
+        data-purpose="shortcut-verified-banner">
+        <div class="flex items-center gap-5">
+          <div
+            class="w-16 h-16 rounded-full bg-[#2d9494] text-white flex flex-col items-center justify-center font-bold text-[10px] uppercase text-center p-2 shadow">
+            <span class="">Faysal</span>
+            <span class="text-xs font-extrabold text-teal-100">Diigimall</span>
+          </div>
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 font-sans tracking-tight">your shortcut to the
+              good Beauty Product</h3>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div
+            class="flex flex-col items-center text-center bg-white p-2.5 rounded-xl border border-teal-200 shadow-sm max-w-[200px] group">
+            <div class="w-full h-24 rounded-lg overflow-hidden bg-gray-50 flex items-center justify-center"><img
+                alt="Lumina Botanicals Serum"
+                class="h-full w-full object-contain group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida/AEtjO1VAYCsJORv_HQY8OgK9uqSMCzKAYMs6h0F3oFGwQOh6P6i314qQSSVUuQoJzvSEPFIbwaO8PikUD8mm2B82HhmOFqpkUIWBSuPu2Oh9mKga4czw4X1v9Qv_6SGbIX944qDW_TrBWCho8dGknutpDOYklUafTrg-4XAqDF7i5Q542FGel9HMAOeNrPYQDm9bMQJxmdRmqt8c_L_NXinqFFiKu5VjkVi-mTSM5AvRej-U6U4S33TLawlmfzzM">
+            </div>
+            <p class="mt-2 text-xs font-bold text-gray-900 group-hover:text-[#2d9494] transition line-clamp-1">Lumina
+              Botanicals Serum</p>
+          </div>
+          <div
+            class="hidden sm:flex flex-col items-center text-center bg-white p-2.5 rounded-xl border border-teal-200 shadow-sm max-w-[200px] group">
+            <div class="w-full h-24 rounded-lg overflow-hidden bg-gray-50 flex items-center justify-center"><img
+                alt="Aura Botanica Renew &amp; Glow Skincare Set"
+                class="h-full w-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida/AEtjO1UDjPKv8B9DWOh0jKJP7z-bhEss4F"></div>
+            <p class="mt-2 text-xs font-bold text-gray-900 group-hover:text-[#2d9494] transition line-clamp-1">Aura
+              Botanica Renew &amp; Glow Skincare Set</p>
+          </div>
+        </div>
+      </section>
+      <!-- END: ShortcutToGoodStuffBanner -->
+
+      <!-- BEGIN: ExploreAndShopSpacesGrid -->
+      <section class="py-2" data-purpose="lookbook-gallery">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2">looking for inspiration?
+            explore and shop these spaces.<svg class="w-4 h-4 text-teal-600 inline-block" fill="currentColor"
+              viewBox="0 0 24 24">
+              <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.8h7.6z"></path>
+            </svg></h2><a class="text-xs font-semibold text-[#2d9494] hover:underline" href="#">View All Inspiration
+            →</a>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 items-start">
+          <div class="flex flex-col gap-3.5"><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Modern Black Velvet Suite"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDi11Xvry0VHRX_kRUtDPZXF5ujCQl2XB9ZnBOSt43ikbGB1rmNHfEZbEEUiI9fP7TvK9omOS8jxd_LhVeVwfJcIn9XnL_2G3sQmk6T1FTH0v1IDGtLqfZZOgb177CQiXODmxTpDfYFXO80Naryqe7ZZAHAOiPHhUqRNDQCOgWiTG1dU8-kyO80I5bS_LJ9GIcxW5FP79ryJT-0rKeFMxmGtRhN7WvOmqxd8AntKnzU5gZjZxFHOYNoA">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Moody Midnight
+                  Bedroom</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Rustic Timber Credenza"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuApuk46x_y0-meMcRs5lW_2YwbHuAojhLvk3f6zzv1JrwMvxJvbUFIw_fZc1egg5hZzFQJ_noTiF33OVrk4zkiqSAIlq691AMQKb-yVJd0zLH-ZluzLVCwvulBADdJfWQudKKbST4bq6DDpCraL7RKgdC4X9VwH5BkvkLe9ZH9yq8edRZ7IAqEh-cLE2XJTgqvWgpq7tP5T7bzyR4Xgzkwf21UlOl5EFV6F7rc4rJ5CAWk54GeiaccqjQ">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Rustic Timber
+                  Console</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Boho Living Nook"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw-K8cLczf-LWDM2bkUhFym8_Mr0ogS0Y9n6thShQmFVCxkIKftn8_T8ihfJDU8dpTMuRFDNG6V1XCRn3wmB1634w8IaSG9KYqBu7Q_YXE5pmofaZzmMNv7ouROjs0mFWZ0aDDp2AFOKP3GYcYZdMtBfuMxz-Iy_rzssq4TVpu9gouCy_clFCvZA8TWbeH_mbS9uxpGop5EmdaK2efw0M926F8LurJPrnSyVV-bxQNhTigaZZ61i39WA">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Boho Sunroom
+                  Corner</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a></div>
+          <div class="flex flex-col gap-3.5"><a
+              class="group relative rounded-xl overflow-hidden aspect-square bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Pastel Studio &amp; Reading Nook"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYmQcdpMnqN8swtlg0KJ6Z3yz0r3gvDQF1H7fYsufO8IoaSvFzn242S_k7oik0srpGPpkVnkwH8jgBM4dP7vDMWUcMSkXP1q0sABpGfZiMJ2kw43qCdboxa_tti8IvTOvVpSUR1Mnbbtlmdv8DxTNQElynLS9UoCazwhQOVGDSd0ffUnfXiyn1_LckcdH5dWnAvU7knf1NWwvNETgOj-1JVCFom8yhF7J6SrxKsNKvM1zVVbYuV-fEKw">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Artful Pastels
+                  Corner</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Minimalist Lounge"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida/AEtjO1WWf3CdrotLvjuW9EF2D6UyvZAIZxw8yH0xTPZCzadfNfbcH0mEb_lnunD5sKIaROoqxlk_F1-SBK-x0cR-5VsIqK6k-NZeW4Fz7sSKStFfv7yeEPxgMb1L56tlz7WgAQ8Q731Yc1RHp1j_BM9NbU3HbfCsALTuxcnMa034gXLuQCbPEM_DqYImBaLnhIZ9p6TG4GogNQZTTXFzhUHVucv0fBTVRVPXyPA-w8gGgWHYejh8BWG1zm1edbbU">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Minimalist
+                  Lounge</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Urban Balcony Retreat"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYxzfWM0LomSiluoBhTidv8UYMtzzzSjpsRD4hSWs74OS69dS38qbZ5urm9jXeh2hamFQcK9DlMRsEt82jSFcUuRJUWPS2OHziNSW0zXLwNz9Vx82VMEVskT7p-IW1uSOX0KPZN5Jyu00Uq6hyFiTo4HoxPAJl3nHUgXHci-zSe3_Sh6Bt5HqrRmKWdLexDPCHxXtA-qZtVHmGH0qEwS-z7NtxxIvSRJDw4q5sEXLu5em7xElmfpaD_w">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Urban Patio
+                  Retreat</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a></div>
+          <div class="flex flex-col gap-3.5"><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Warm Botanical Bedroom"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtgbODpwSAeWEagdxRvxqSz5V5J2GVPuJBzdDDuKIc61sAdyKidMzTS7aor9vSrNiKyGUfnBjc0Yw_D7TEKPwgsvwbBU6Gmd32FMdz_FX9pXD7WTAga-NoHWZhYo_8mhG3RXHiP3Epi5dOmQNIsYMYDrKrZi6yWHaNGd7sIyvpAH5KF3fks8bOxoj0JKevV3G9X2LAEZE1Ci9xWPp0oYkQs73kFQII01VFIbfTmx9C78KkcwW_JfMtEw">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Warm Floral
+                  Bedroom</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/5] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Mid-Century Dining"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpk6XJ8dxyPxNb3kK5QFZJ0VQmIvtuaZZR0Agcufe-q3taFOw0j9ceFD5KR13h7STlbAV29PfkYWhWHOHWKEilDx0Ecno5vD0Yzjy2Lc3Ijs_6-58QkbbZUPykVWK2KrA3dbTfskE_d7svcyoP_fs5jLNVkgkw0VZUBeRKA9D31GqWbO596TgqNfTYN2fO_3XSCrsxnEeUOEVknvN4w29dVDr9dzfAWAYNvWo6RDcaPVJ-1ia7S6A7jhg8fNAA1sYIMCY">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Mid-Century
+                  Dining</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Cozy Daybed Lounge"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOs1JyNaJkk4xMF0ziC2iOC5_eIxN0bxS243LMhRgR-67FWVe5VrspMXOK5EaPamUzF-YjHaW0HvtgtovmyW3c-D3zQfnBZ5_9xtVd4OPZrrGhDVbqjEluB5DZ-JA-Hgiyu_UpDUx2pLPD2vw42w4mkZtVuW1-rlH379lx8j12_PIpJFAhm5Isiyn7VMmszEpzSOuD7ACa6ImpHBYdLZHZpXXFNFxEnhOMpJauy8qBQsYiTNKpk4iA_kMsK7zD_A5QGk0">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Cozy Daybed
+                  Lounge</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a></div>
+          <div class="flex flex-col gap-3.5"><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Festive Dining Suite"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida/AEtjO1XpD_Gk5gvUEFql8OzejE0XqgfAMg4JX_Wq-Q_VTxsxcVuL4RsqqOfP5OsPNRfNqxc5JOERhRMl_gEe_n-7xginIdTVxrCkO2jX6knoPpTbKeo8QtZ02Ph6hph-AwSeTbzGWW8Dd56l1FzIHsAX_zPwyPRmH-bfFJhQN5XasgIigQnQUigHGQtuQEphcDveRvey4vq90s61YJ_Gh3S0611ZCLT1DTH6ig6EddJbsV1DpApNMPB82LItUpLy">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Festive Feast
+                  Table</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Quiet Luxury Suite"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCriOZTA7-RC2u_pPc-haFQhoJjC4TR3hSuuhg-7kTEoT13SVpfBua8cBSbTKO7G0lIqUunxpmN8mS6Q6oal7RBjKbdMBZPPr0UGwD1h_pn0Uj_jjYnFkRCjHw6og8UGBIwKDywSs77AGvTw6nYRvrDLgKqkOSyVKiiONWd0Vo7b7omB5_FDrBWUcv_RROVp2mnKE4q9W56lWxAmTsV1iQVl_7HmtuN5q6nZi66cVfdstMVJ6Q3bbN1EZlQbl8y8R4eI4">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Quiet Luxury
+                  Suite</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a><a
+              class="group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-100 shadow-xs block border border-gray-200"
+              href="#"><img alt="Modern Designer Living Room"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                src="https://lh3.googleusercontent.com/aida/AEtjO1WWf3CdrotLvjuW9EF2D6UyvZAIZxw8yH0xTPZCzadfNfbcH0mEb_lnunD5sKIaROoqxlk_F1-SBK-x0cR-5VsIqK6k-NZeW4Fz7sSKStFfv7yeEPxgMb1L56tlz7WgAQ8Q731Yc1RHp1j_BM9NbU3HbfCsALTuxcnMa034gXLuQCbPEM_DqYImBaLnhIZ9p6TG4GogNQZTTXFzhUHVucv0fBTVRVPXyPA-w8gGgWHYejh8BWG1zm1edbbU">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between"><span
+                  class="text-xs font-bold text-white tracking-wide group-hover:text-teal-200 transition">Modern Nordic
+                  Living</span><span
+                  class="bg-white/90 backdrop-blur-xs text-[#206060] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs group-hover:bg-[#2d9494] group-hover:text-white transition">Shop
+                  Look →</span></div>
+            </a></div>
+        </div>
+      </section>
+      <!-- END: ExploreAndShopSpacesGrid -->
+
+
+      <!-- Dual Shop Tiles: Indoor vs Outdoor decor -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Tile 1 -->
+        <a class="group relative rounded-xl overflow-hidden bg-gray-100 aspect-[16/9] shadow-xs block" href="#"><img
+            alt="Microwave, Cooktops &amp; Ranges, and Freezers"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuANFRgkGhOrLdJQbvZseXCmWteiVcQUmYfEEVi2KFG3H7NFLyhXsab0wSlegLPGFv1E4Jc8_1hBkYSKMtg89zgOBwMTDsO_l7Nsd3c5PJ3DGYK7WqqTlZuXTjP2dLF_GroffvHzsNEhmV4o-FetaECobUvBFUzrUw1HzcOMuoDLvaYyMREKJ0P5jSBZ-g9JX5-HLQg_ABx-I9xWW3CzyjCWzAoi3x9CE0jjRSU876C9_qWa09MsddRBBQ">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <div
+            class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end items-start">
+            <span class="text-xs font-semibold tracking-wider uppercase text-teal-300">Smart Kitchen Suites</span>
+            <h3 class="text-2xl font-bold text-white tracking-tight mt-0.5">Kitchen Appliance Deals</h3><span
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-white mt-3 group-hover:underline">Shop
+              Deals <span aria-hidden="true" class="">→</span></span>
+          </div>
+        </a>
+        <!-- Tile 2 -->
+        <a class="group relative rounded-xl overflow-hidden bg-gray-100 aspect-[16/9] shadow-xs" href="#">
+          <img alt="Irons &amp; Garment Steamers"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW16ugruKa3yMnguGzIsQ4fKUYRwxe95jC40asPrW1-xIBQ0KvJHZfJIzvU7nQgToXtr2RQAiSfr-2ehlgAFFxaZAR2L0HRVk_ok0DoNE4tJMWefK1lnCUFz1imuff48cQeq6sDRS4DXCQ3NTQHL2upQ8A9CHs-rhFSDWRbncgc-493XTqZxvSVJD8WolICPcrR6p_s0o5zezpQwhHc2PL9FVQS6aplGRGLlStOKm9UKFH327rDcjiaA">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+            <div>
+              <p class="text-lg font-bold text-white">Irons &amp; Garment Steamers</p>
+              <p class="text-xs text-white/80">Steam irons, handheld garment steamers &amp; fabric care essentials</p>
+            </div>
+            <span
+              class="text-white text-xs font-semibold bg-white/20 backdrop-blur-xs px-3 py-1 rounded-full group-hover:bg-[#2d9494] transition">Shop
+              Now →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <!-- END: ThanksgivingAndDiningShop -->
+
+    <!-- BEGIN: BargainsOnTheBlockUnder50 -->
+    <section class="py-2" data-purpose="just-for-you-products">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b border-gray-100 gap-2">
+        <div>
+          <div class="flex items-center gap-2 mb-1"><span
+              class="text-xs font-extrabold uppercase tracking-widest text-[#2d9494] bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 shadow-2xs">✦
+              CURATED RECOMMENDATIONS</span></div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-sans">Just for you</h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">Trending products tailored for your lifestyle and home</p>
+        </div><a class="text-xs font-bold text-[#2d9494] hover:underline flex items-center gap-1 whitespace-nowrap"
+          href="#">View All →</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Apple iPhone 14 Pro Deep Purple"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1WlH2lWzAH_LfaYBi6_tSbWlzH0pYitBEKr0eXZgW4uftjxHuHD_B0UhGND3JjFpOQU1mMJIvk3O5oSc0UqOA-qqqm0uCWA-hYR71yVjJnnY12C5FYzpXpteN-N4wWZ9wBXd3VxaCMSUz3Rt5vY__BLXWA9NJlYE2uEzAv655FH2UVVRWgcPA5otxZBtGiGvnQVsHMD9DFVCSurEhf0Orp1cyQQiTXJbhaheFTBllf1e9LnzwjCH1M8teU"><span
+              class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Save
+              12%</span><button
+              class="absolute top-2 right-2 p-1.5 rounded-full bg-white/90 hover:bg-white text-gray-600 shadow-xs group-hover:text-[#2d9494] transition"><svg
+                class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              </svg></button></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Apple
+              Official</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Apple
+            iPhone 14 Pro 128GB</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              385,000</span><span class="text-[10px] text-gray-400 line-through">Rs. 435,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Apple Official Partner</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Official Store</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Sony PlayStation 5 Slim Console"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1VEFgobxMctkyeKmi1Ui87U01iUZRCKHkYwjgTrqE6uyJXkcQ6sDRyr3HMGKGhvGguI9P3b1wk58UvjSvIsDdcfWU1s7b0TWPmbNuYhA0UCDUQ4yDx6XpXcNHvNg19mTOcO3Wwc7kgSEp5AGgSqfcU1UpqE2IKgQAe85mvZ3LflFYnB3MgOvGiwP5Hb7GMsLS17nsu8naOqljCNyCRlm5uIqdFdansSqG3BW9J9vX151Ly33YEqhLoPH6A"><span
+              class="deal-badge text-[8px] px-1.5 py-0.5 rounded absolute top-2 left-2">Hot Deal</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Sony
+              Certified</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Sony
+            PlayStation 5 Slim 1TB</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              174,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 215,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Sony Pakistan</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Official Store</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Smart 4K UHD Frameless LED TV"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1WI_pRNmzXqY4RJXCTE3U3tcCiqpQGssn9EYoxAKXSZKrgbcWldvN5goImaPQlslTBNjEwjH935DPw7vsUyc35c2YRrBvQkrVX_gHgQ2hVM7z5kAN8UE1JNJt01zoklutsw405r3_s6npLrYRomEmul0Yz0UeC5-MJrv0cUeqNByTgOWarnDxeiUHGkqDurKWBQyGmUhT7xhTzEouOs7hAov11iaOa6SgZwwGRXtnQk4mw2An8kHGMktP4"><span
+              class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Save
+              22%</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">TCL
+              Flagship</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">TCL 55-inch
+            4K HDR Smart TV</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              119,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 154,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by TCL Official Flagship Store</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Official Store</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Flagship Wireless Noise Cancelling Headphones"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1VedGALeb27qDGOoVqNSF_hcwtEiolrPT2BXsHYet3YmfDjh473-Dx12CdKlu2NN5EmfFI-ICGAa7dv_4bn6GfyT_fwL0qPeh3pDImig3_Q_a_lmSZS1apfjBjdDoG46CPn_oMIljsG6m0jOyz3wTb3ud2X3gkjOmtGj_gymINGoeth0imsBs4gMpSTJJIWCc82SisNngRhAT5PhW1ZigxXAsLbYzWeJ_O_X1mMi9Mi-yMogOt7BLJzTifC"><span
+              class="deal-badge text-[8px] px-1.5 py-0.5 rounded absolute top-2 left-2">Trending</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Aura
+              Acoustic</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Aura Studio
+            ANC Wireless Headphone</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              74,500</span><span class="text-[10px] text-gray-400 line-through">Rs. 89,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by TechHub Official</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Verified Partner</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="De'Longhi Espresso Coffee Maker"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1WCa4VeXvmwaAsnx8WPEqqiemgV2nEJ_vHXODwOMd-BY3MVHKv3CPGADfGkFvjLxV7RS6TTKN1CI6DUTrnSsUq_brkqhsaRSVr8YUUOm3HnCPHdU-CN5z9V_jfpvNO-7ebOAszYcEXFzZA5lLHvAdVXpjJ83ouJ1zvh03wAXPoVv9YNZBOfZP0ODAeb8rF07n_9xwGxKKtBSQKUlFfzfAUzfT5mR4ZKHKHN9bUUmnLhTmK6xclHfnQt4L6A"><span
+              class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Save
+              18%</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Breville
+              Store</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Breville
+            Espresso Maker Pro</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              84,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 104,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Shad Enterprises</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Official Store</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Modern Flagship Android Smartphone"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1VmQXSGSkV47phfrTAtKfaX-7kkQJNB-giuNRtKCjYpBM4pCdZH8xxRn0Aw67Tait-F69GfyGssMXp9zJCQ9CsBEwUcDpgUitNDRUHHHA0Lnbys-wAZDFQLjW8NcrPKrSqIvf8FHsGt2Lnkw79r5tKIysHW2uDgSlzV9Pc_073wC47eGMTOvgvBVNyR2rQlXCROWduGObxHgyDAIUoiLAU5OxWNPUqAN_6nanir-fA5t1mZ2_c4Pcnnfso"><span
+              class="deal-badge text-[8px] px-1.5 py-0.5 rounded absolute top-2 left-2">Top Rated</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Xiaomi
+              Official</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Xiaomi 14
+            Ultra 5G 512GB</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              249,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 280,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Xiaomi Official</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Official Store</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Smart Digital Air Fryer"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1XY7P1ntB1y1-rDlVQqE4sNWGG6Smx1BEKxeXVULv0NTfGSNcImCRs9mKI2AHQF6U65ZGDpfwIYvTV_8eB-zpCD7wibH0NWE4S8N5xi2PzvpL4TNgEDZb7srtltflpzx8YZrGrEcK4evtKhRUZsdwG6Kat1SXpoUYdO4tfZzzw29f7lBsSNod99b0clDIEtyuY85FIEcAIuf6StWATDLedVC6_ghNMqP_m7aFk_oinDYo2nZFl8OrJjJ1A"><span
+              class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Save
+              25%</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Chef
+              IQ Official</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Chef IQ
+            Digital Air Fryer 6L</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              22,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 30,500</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Faysal Digimall Direct</div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Apple AirPods with Charging Case"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1VTMCiaR5yijoC5LH1hBqHRuztV2jtfFi7Ekpc5rGrbDZ3nJRW7tXzwaiQRZsiAW50-imV3WT-XpMPSzXOnV7KxCAgxkJmX-x5xVtTYZRjRVWRBz0NMaXXipIo2SN700eV4vnuyoKkcMOKyAUZ_ioRIIAHCfY8YwJifOPdHu6oFbkiJ9SChnsRwy0H0F-BlFWKHXTBnSiO-BiqbHQqoh9v2DRQFV6qglJZWYnT4KJDdamZjpOwHCvuz2nFz"><span
+              class="deal-badge text-[8px] px-1.5 py-0.5 rounded absolute top-2 left-2">Hot Deal</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Apple
+              Certified</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Apple
+            AirPods Pro 2 MagSafe</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              62,500</span><span class="text-[10px] text-gray-400 line-through">Rs. 72,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Apple Authorized Reseller</div>
+          <div class="mt-1"></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Inverter Split Air Conditioner"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1UeWs5MB9Q7_WefQyqab-EtePfOvet1Rrkzdj3Xd3g7RQvFCnVnY8-YPLhXIexz34ryCp6_FZPEh6GxkrFIFJDg5quFIXmI-9XLfw86mxLmZ-thi5pe80blr1ESZHdRlNxAuaKpyfVMuOEAP7oE07TQokYvNlv_bv3CnyHjruhH2DQSgwp0lgTw0BNcC_K5yppYEmVJG5U1mqSNhCa9NdyxjNNkhh18NAa1-e4aKRk9W7t4kvX31Bj245w"><span
+              class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Save
+              15%</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Aurora
+              Inverter</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Aurora
+            1.5-Ton T3 Inverter AC</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              154,999</span><span class="text-[10px] text-gray-400 line-through">Rs. 182,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Aurora Official Store</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Official Store</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Smart 4K Home Cinema Projector"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1X_8jo6emwugQocK5iCwAZc-i7V6SHOwxXCmFLnr_YGltZNI5UHfZcKHLa6pwnbI6WCsBH0bDYL-Rw9uxf4eG3wDBaiiFpC0wK5KmUatx8ZuK1FacB6eaieNE2aKc2iTOVo4jG3K93JtEdotwOUTZfql9A04wcIcGx8axe2M-LPQwUKyK5s9ggdbuO_j5w0GnZd-l1soomYpQEXMV_x8KvLuWGcb0peAH67oNoYutw-R3WBc1NgNQ69UHbd"><span
+              class="deal-badge text-[8px] px-1.5 py-0.5 rounded absolute top-2 left-2">Exclusive</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">AuraBeam</span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">AuraBeam 4K
+            Ultra Projector</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              195,000</span><span class="text-[10px] text-gray-400 line-through">Rs. 230,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by AYS Electronics</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Verified Partner</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Sereno Zero Gravity Massage Chair"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1U0mayIM6bh0X6iqhLJ0-NbyMFHFZ2i0yq1CA12QVgwec3MLmg64AzzbSZElr7Ft8-n0gxj9TjClbgNvXT7Rcv8ekrqWiUdl2vGigWSQjjkBOBq9IMj_-tx65G50OKpzDT7Ya9F8eFkk1X_jQ5FoCs8VtnV4hj2KPrZnC6WjT6eH_ym6EvfDEZ_Ms9b0Nr5B0MDnaZC-45q_2uVqtL_EzaZ06ZCRDxwARWjsAP-FdruLfz0hQPOZSnppbs"><span
+              class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Save
+              20%</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Sereno
+              Life</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Sereno
+            Zero-Gravity Massage Chair</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              340,000</span><span class="text-[10px] text-gray-400 line-through">Rs. 425,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Sereno Life Official</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Official Store</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Compact Audio Soundbar Home Theater"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1X-8LoxDDjmW_j9VDqFG6bNt6s-ilG4obtQ2CsASmuZ9jkAgUc0Hd9GF9zQVaa9lzGtjwehTpBbD6qSY34yRhCLPl0emgS5kb9nUMR-OGSSU97XnelHHUMRj1N3r5ee8yJeNeK3sejnwwllDGtO6k6EiaCR6XzCqvy92wo6JvjSb-QCsqe6QqYCeFyST_i0t_KXCPIxDvq9qK6fIuWNvVSLMpze3g07xXyXQb7apn0tytr7Dv-wFB9P999i"><span
+              class="deal-badge text-[8px] px-1.5 py-0.5 rounded absolute top-2 left-2">Top Rated</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Samsung
+              Direct</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Samsung
+            Dolby Atmos 2.1ch Soundbar</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              48,000</span><span class="text-[10px] text-gray-400 line-through">Rs. 58,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Samsung Pakistan</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Official Store</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Ergonomic Wireless RGB Gaming Mouse"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1XsV-CUW6xcGoTjpLDyIijpfduRjfa76wzafi8kcWdL2YBNyuk78V8Mfys3dWgX1JJRhviqzDi3DGbrClnuN1wdxh00sykabZijIgPxQku9XgBqp3I9B2VmjCsVSKyZ1t2dCQKZkaN3PO000Z46OhSeZSsfA0y8l_3H5eNYSknClo2xJ5RKPFADhkthJE-UL-a_dUKLHuF2fNG8TmGF4kWmGM-kEcr3rUCThTXAsECqzj3_JpCSH0KL4a_4"><span
+              class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Save
+              29%</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">AuraCore</span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">AuraCore
+            Pro Wireless RGB Mouse</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              8,499</span><span class="text-[10px] text-gray-400 line-through">Rs. 12,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by TechHub Official</div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Premium Kitchen Master Appliances Suite"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1WJHk6YZ_126mOG3cs0ynGTXKeOku2H3EIT-vOdcfPJ7PDTuZsQbevMfoVMZhCsQ3C5Q3SzkJYcgXA7r5F199XsWeruG2p0XMxcITugnC0c63N-rx4a_soqMc8zTplkR_zZsdW48K798x-3ZrC6vx-TanW3x9p4ljYxQlIRnGFkbAjuXpfFOYou1NEWMZveXOXv72BsZJOLZxb76uwNUiGX36XD7VVLZLOgwJ6sRk4YWx4EPsR48U0tmp6H"><span
+              class="deal-badge text-[8px] px-1.5 py-0.5 rounded absolute top-2 left-2">VIP Bundle</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">BlendMaster</span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Smart
+            Espresso &amp; Pro Blender Set</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              112,000</span><span class="text-[10px] text-gray-400 line-through">Rs. 138,000</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Shad Enterprises</div>
+          <div class="mt-1"></div>
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col group relative">
+          <div class="relative aspect-square rounded-lg bg-gray-50 border border-gray-100 overflow-hidden mb-2"><img
+              alt="Lumina Botanicals Organic Facial Recovery Serum"
+              class="w-full h-full object-contain p-2 group-hover:scale-105 transition duration-300"
+              src="https://lh3.googleusercontent.com/aida/AEtjO1VAYCsJORv_HQY8OgK9uqSMCzKAYMs6h0F3oFGwQOh6P6i314qQSSVUuQoJzvSEPFIbwaO8PikUD8mm2B82HhmOFqpkUIWBSuPu2Oh9mKga4czw4X1v9Qv_6SGbIX944qDW_TrBWCho8dGknutpDOYklUafTrg-4XAqDF7i5Q542FGel9HMAOeNrPYQDm9bMQJxmdRmqt8c_L_NXinqFFiKu5VjkVi-mTSM5AvRej-U6U4S33TLawlmfzzM"><span
+              class="bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded absolute top-2 left-2">Save
+              15%</span></div>
+          <div class="flex items-center gap-1 mb-1"><span
+              class="inline-flex items-center gap-0.5 text-[9px] font-bold text-[#206060] bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded-full">Lumina
+              Botanicals</span></div>
+          <h3 class="text-xs font-semibold text-gray-800 line-clamp-1 group-hover:text-[#2d9494] transition">Botanical
+            Recovery Serum &amp; Cream</h3>
+          <div class="mt-1 flex items-baseline gap-1"><span class="text-sm font-bold text-[#2d9494]">Rs.
+              18,900</span><span class="text-[10px] text-gray-400 line-through">Rs. 22,500</span></div>
+          <div class="mt-1 text-[11px] text-gray-500 font-medium truncate">Sold by Faysal Digimall Direct</div>
+          <div class="mt-1"><span
+              class="inline-flex items-center gap-1 bg-teal-50 text-[#206060] border border-teal-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs"><svg
+                class="w-3 h-3 text-[#2d9494]" fill="currentColor" viewBox="0 0 20 20">
+                <path clip-rule="evenodd"
+                  d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  fill-rule="evenodd"></path>
+              </svg>Verified Store</span></div>
+        </div>
+      </div>
+    </section>
+    <!-- END: BargainsOnTheBlockUnder50 -->
+    <!-- BEGIN: MultifunctionalMagic -->
+
+    <!-- END: MultifunctionalMagic -->
+  </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- BEGIN: Faysal Bank Footer -->
+  <style>
+    .digimall-footer {
+      font-family: inherit;
+      color: #142b46;
+      background: #f7f7f7;
+      margin-top: 28px
+    }
+
+    .digimall-footer-benefits {
+      background: #fff;
+      padding: 42px 16px 48px
+    }
+
+    .digimall-footer-benefits-inner {
+      max-width: 1500px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 22px;
+      text-align: center
+    }
+
+    .digimall-footer-benefit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 150px
+    }
+
+    .digimall-footer-benefit i {
+      font-size: 34px;
+      color: #2d9494;
+      margin: 5px 0 39px
+    }
+
+    .digimall-footer-benefit h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: #10243e
+    }
+
+    .digimall-footer-benefit p {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #50627b;
+      margin: 0;
+      max-width: 220px
+    }
+
+    .digimall-footer-main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px 22px 24px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 36px
+    }
+
+    .digimall-footer-logo {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      letter-spacing: -1.7px;
+      color: #245b77;
+      line-height: 1.1;
+      margin-bottom: 22px
+    }
+
+    .digimall-footer-logo span {
+      color: #2d9494
+    }
+
+    .digimall-footer-socials {
+      display: flex;
+      gap: 27px;
+      align-items: center;
+      margin-bottom: 28px;
+      color: #7b8491;
+      font-size: 18px
+    }
+
+    .digimall-footer-socials a,
+    .digimall-footer a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .digimall-footer-socials a:hover,
+    .digimall-footer a:hover {
+      color: #2d9494
+    }
+
+    .digimall-footer-address {
+      font-size: 14px;
+      color: #61718a
+    }
+
+    .digimall-footer-col h3 {
+      font-size: 19px;
+      font-weight: 500;
+      margin: 0 0 24px;
+      color: #10243e;
+      white-space: nowrap
+    }
+
+    .digimall-footer-col a {
+      display: block;
+      font-size: 14px;
+      margin: 0 0 16px;
+      color: #142b46
+    }
+
+    .digimall-footer-bottom {
+      text-align: center;
+      padding: 11px 14px;
+      background: #f1f2f3;
+      color: #61718a;
+      font-size: 12px
+    }
+
+    /* Flash Sale uses the amber-yellow accent; reuse it for Noor Card calls to action. */
+    .noor-apply-btn,
+    .noor-banner-cta {
+      background: #ffdf00 !important;
+      color: #183f3f !important
+    }
+
+    @media(max-width:760px) {
+      .digimall-footer-benefits {
+        padding: 28px 14px
+      }
+
+      .digimall-footer-benefits-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 14px
+      }
+
+      .digimall-footer-benefit {
+        min-height: 135px
+      }
+
+      .digimall-footer-benefit i {
+        margin-bottom: 20px;
+        font-size: 30px
+      }
+
+      .digimall-footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+        padding: 26px 18px
+      }
+
+      .digimall-footer-brand {
+        grid-column: 1/-1
+      }
+
+      .digimall-footer-logo {
+        font-size: 30px
+      }
+
+      .digimall-footer-col h3 {
+        font-size: 16px;
+        white-space: normal;
+        margin-bottom: 15px
+      }
+
+      .digimall-footer-col a {
+        font-size: 13px;
+        margin-bottom: 12px
+      }
+    }
+
+    @media(max-width:420px) {
+      .digimall-footer-benefits-inner {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .digimall-footer-main {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+  </style>
+  <footer class="digimall-footer" aria-label="Faysal Bank DigiMall footer">
+    <section class="digimall-footer-benefits">
+      <div class="digimall-footer-benefits-inner">
+        <div class="digimall-footer-benefit"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i>
+          <h3>Fast Delivery</h3>
+          <p>All Over Pakistan</p>
+        </div>
+        <div class="digimall-footer-benefit"><i class="fa-regular fa-credit-card" aria-hidden="true"></i>
+          <h3>Secure Payment</h3>
+          <p>Pay with popular and<br> secure payment methods</p>
+        </div>
+        <div class="digimall-footer-benefit"><i class="fa-solid fa-percent" aria-hidden="true"></i>
+          <h3>Daily Deals</h3>
+          <p>Items you love at prices<br> that fit your budget</p>
+        </div>
+        <div class="digimall-footer-benefit"><i class="fa-solid fa-box-open" aria-hidden="true"></i>
+          <h3>Easy Returns</h3>
+          <p>Merchandise must be<br> returned within 10 days.</p>
+        </div>
+        <div class="digimall-footer-benefit"><i class="fa-solid fa-award" aria-hidden="true"></i>
+          <h3>International Brands</h3>
+          <p>Big savings on your<br> favourite brands.</p>
+        </div>
+      </div>
+    </section>
+    <section class="digimall-footer-main">
+      <div class="digimall-footer-brand">
+        <div class="digimall-footer-logo">faysal<span>bank</span> <span
+            style="display:inline-flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-size:17px;letter-spacing:0;background:#245b77;color:#fff;width:34px;height:34px;clip-path:polygon(50% 0,65% 25%,95% 25%,75% 50%,95% 75%,65% 75%,50% 100%,35% 75%,5% 75%,25% 50%,5% 25%,35% 25%);vertical-align:middle">سلام</span>
+        </div>
+        <div class="digimall-footer-socials" aria-label="Social media links">
+          <a href="#linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a><a href="#facebook"
+            aria-label="Facebook"><i class="fa-brands fa-facebook-square"></i></a><a href="#instagram"
+            aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#youtube" aria-label="YouTube"><i
+              class="fa-brands fa-youtube"></i></a><a href="#x" aria-label="X"><i
+              class="fa-brands fa-x-twitter"></i></a>
+        </div>
+        <p class="digimall-footer-address">Faysal House, ST-02, Shahrah-e-Faisal, Karachi</p>
+      </div>
+      <div class="digimall-footer-col">
+        <h3>Get to Know Us</h3><a href="#about-us">About Us</a><a href="#contact-us">Contact Us</a><a
+          href="#terms">Terms &amp; Conditions</a>
+      </div>
+      <div class="digimall-footer-col">
+        <h3>Customer Service</h3><a href="#faqs">FAQs</a>
+      </div>
+      <div class="digimall-footer-col">
+        <h3>Orders &amp; Returns</h3><a href="#return-exchange">Return &amp; Exchange</a>
+      </div>
+    </section>
+    <div class="digimall-footer-bottom">© Copyright 2026. Faysal Bank. All Rights Reserved.</div>
+  </footer>
+  <!-- END: Faysal Bank Footer -->
+
+  <script src="/storefront/storefront.js" defer></script>
+</body>
+
+</html>

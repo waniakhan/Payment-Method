@@ -1,0 +1,774 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Faysal Bank - Electronics Store</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- FontAwesome Icons for crisp UI icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts for modern typography -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Custom Config -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#2D9494',
+              50: '#F0F9F9',
+              100: '#D6ECEC',
+              200: '#AEDDDD',
+              500: '#14b8a6',
+              600: '#267F7F',
+              700: '#1E6868',
+              800: '#175050',
+              900: '#134e4a',
+            },
+            crimson: {
+              DEFAULT: '#D91B24',
+              light: '#FFF1F2'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-scrollbars-and-interactions">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .brand-carousel {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .brand-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    .brand-carousel > div > div {
+      overflow: hidden;
+    }
+    .brand-carousel img[alt="Dawlance logo"] {
+      transform: scale(1.5);
+    }
+    .absolute.top-3.left-3 > span.bg-amber-500,
+    .absolute.top-3.left-3 > span.bg-teal-600,
+    .absolute.top-3.left-3 > span.bg-gray-400 {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      box-shadow: 0 1px 3px rgb(15 23 42 / 10%);
+    }
+    .absolute.top-3.left-3 > span.bg-amber-500 {
+      background: #fff4d6;
+      color: #9a6700;
+      border: 1px solid #fde7a8;
+    }
+    .absolute.top-3.left-3 > span.bg-amber-500::before,
+    .absolute.top-3.left-3 > span.bg-teal-600::before,
+    .absolute.top-3.left-3 > span.bg-gray-400::before {
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 0.68rem;
+    }
+    .absolute.top-3.left-3 > span.bg-amber-500::before {
+      content: "\f5a2";
+      color: #b7791f;
+    }
+    .absolute.top-3.left-3 > span.bg-teal-600 {
+      background: #dff5ef;
+      color: #16765d;
+      border: 1px solid #c5eadf;
+    }
+    .absolute.top-3.left-3 > span.bg-teal-600::before {
+      content: "\f3a5";
+      color: #0e7490;
+    }
+    .absolute.top-3.left-3 > span.bg-gray-400 {
+      background: #e2e8f0;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .tier-badge[data-tooltip]::after {
+      position: absolute;
+      z-index: 60;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 220px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #fff;
+      content: attr(data-tooltip);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: 0;
+      white-space: normal;
+      box-shadow: 0 5px 14px rgb(15 23 42 / 18%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+    }
+    .tier-badge[data-tooltip]:hover::after,
+    .tier-badge[data-tooltip]:focus-visible::after {
+      opacity: 1;
+      visibility: visible;
+    }
+    .tier-badge[data-tooltip]:focus-visible {
+      outline: 2px solid #2d9494;
+      outline-offset: 2px;
+    }
+    .absolute.top-3.left-3 > span.bg-gray-400::before {
+      content: "\f559";
+      color: #64748b;
+    }
+  </style>
+<style data-purpose="banner-card-styles">
+    .hero-banner-bg {
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 30%, #e2e8f0 70%, #f1f5f9 100%);
+    }
+    .card-transition {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-transition:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -10px rgba(15, 118, 110, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans antialiased selection:bg-teal-100 selection:text-teal-900">
+<div class="bg-[#217373] text-white text-xs py-2 px-4 text-center font-medium shadow-sm transition-all" data-purpose="logistics-notice">
+<div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+<i class="fa-solid fa-circle-exclamation text-teal-200"></i>
+<span>Dear customers, Please note that deliveries to parts of Quetta, Pasni &amp; some areas of Balochistan are affected due to restricted logistic movement &amp; deliveries will be delayed in these regions, apologies for the inconvenience it may cause !!</span>
+</div>
+</div>
+<header class="bg-white border-b border-gray-100 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 lg:px-6 py-3.5">
+<div class="flex items-center justify-between gap-4 lg:gap-8">
+<a class="flex items-center gap-2.5 flex-shrink-0" data-purpose="site-logo" href="/">
+<div class="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center font-black text-xl shadow-md shadow-teal-500/20"><i class="fa-solid fa-building-columns"></i></div>
+<div class="leading-tight"><span class="text-xl font-extrabold tracking-tight text-gray-900 block">faysal<span class="text-brand">bank</span></span></div>
+</a>
+<div class="flex-1 max-w-2xl relative hidden md:block" data-purpose="header-search">
+<form class="flex items-center rounded-lg border-2 border-brand bg-white overflow-hidden shadow-sm focus-within:ring-2 focus-within:ring-brand/20" onsubmit="event.preventDefault();">
+<input aria-label="Search items" class="w-full px-4 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none border-0 focus:ring-0" placeholder="What are you looking for?" type="text">
+<button aria-label="Search button" class="bg-brand text-white px-5 py-2.5 hover:bg-brand-600 transition-colors flex items-center justify-center" type="submit"><i class="fa-solid fa-magnifying-glass text-sm"></i></button>
+</form>
+</div>
+<div class="flex items-center gap-4 lg:gap-6" data-purpose="user-actions">
+<a class="flex items-center gap-2 text-gray-700 hover:text-brand transition-colors text-xs font-semibold" href="#wishlist"><div class="relative w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-brand-50 hover:text-brand"><i class="fa-regular fa-heart text-sm"></i><span class="absolute -top-1 -right-1 bg-brand text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">2</span></div><span class="hidden lg:inline leading-tight">Reorder<br><span class="font-normal text-[11px] text-gray-500">Wishlist</span></span></a>
+<a class="flex items-center gap-2 text-gray-700 hover:text-brand transition-colors text-xs font-semibold" href="#signin"><div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-brand-50 hover:text-brand"><i class="fa-regular fa-user text-sm"></i></div><span class="hidden lg:inline leading-tight">Welcome<br><span class="text-brand font-bold">Sign In / Register</span></span></a>
+<a class="flex items-center gap-3 bg-brand-50 border border-brand/20 px-3.5 py-1.5 rounded-lg text-brand hover:bg-brand hover:text-white transition-all shadow-sm" href="#cart"><div class="relative"><i class="fa-solid fa-bag-shopping text-lg"></i><span class="absolute -top-2 -right-2 bg-crimson text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span></div><div class="text-left text-xs font-semibold leading-tight"><span class="block text-[10px] opacity-80 uppercase tracking-wider">My Cart</span><span class="font-bold">PKR 0</span></div></a>
+</div>
+</div>
+</div>
+<nav class="bg-brand text-white text-xs font-medium border-t border-brand-600">
+<div class="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between overflow-x-auto scrollbar-none">
+<div class="flex items-center space-x-1 whitespace-nowrap py-2.5">
+<div class="relative group mr-4"><a href="/storefront/category.html" class="bg-[#206969] px-3.5 py-1.5 rounded-md font-bold flex items-center gap-2 hover:bg-[#185353] transition"><i class="fa-solid fa-bars-staggered"></i><span>Electronics</span><i class="fa-solid fa-chevron-down text-[10px] ml-1"></i></a></div>
+<a class="px-3 py-1.5 rounded hover:bg-white/10 transition flex items-center gap-1.5" href="#flash-sale"><i class="fa-solid fa-bolt text-amber-300"></i> Flash Sale</a>
+<a class="px-3 py-1.5 rounded hover:bg-white/10 transition flex items-center gap-1.5" href="#best-seller"><i class="fa-solid fa-crown text-amber-300"></i> Best Seller</a>
+<a class="px-3 py-1.5 rounded hover:bg-white/10 transition flex items-center gap-1.5" href="#top-products"><i class="fa-solid fa-fire text-amber-300"></i> Top Products</a>
+<a class="px-3 py-1.5 rounded hover:bg-white/10 transition flex items-center gap-1.5" href="#new-in"><i class="fa-solid fa-sparkles text-amber-300"></i> New In</a>
+</div>
+<div class="hidden lg:flex items-center text-teal-100 text-[11px] gap-2 whitespace-nowrap"><i class="fa-solid fa-credit-card"></i></div>
+</div>
+</nav>
+</header>
+<div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-3 text-xs text-slate-500" data-purpose="breadcrumb">
+<ol class="flex items-center space-x-2">
+<li class=""><a class="hover:text-brand-700" href="#">Home</a></li>
+<li class=""><span class="">&gt;</span></li>
+<li class="font-semibold text-slate-800">Electronics</li>
+</ol>
+</div>
+<section class="max-w-[1440px] mx-auto px-4 lg:px-8 mb-6" data-purpose="promotional-hero">
+<div class="hero-banner-bg rounded-2xl border border-slate-200 overflow-hidden shadow-sm relative p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="max-w-xl z-10 text-center md:text-left">
+<span class="inline-block px-3 py-1 bg-brand-600/10 border border-brand-600/20 text-brand-700 text-xs font-bold rounded-full uppercase tracking-wider mb-3">
+Special Feature
+</span>
+<h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+Redmi Note 10
+</h1>
+<p class="text-lg md:text-xl font-medium text-slate-600 mt-1 mb-4 tracking-wide">
+The AMOLED Explorer
+</p>
+<p class="text-xs md:text-sm text-slate-500 max-w-md mb-6 leading-relaxed">
+Snapdragon™ 678 | 48MP Quad Camera | 33W Fast Charging | Dual Speakers
+</p>
+<a class="inline-block bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs tracking-wider uppercase px-8 py-3.5 rounded-xl shadow-md transition-all hover:shadow-lg" href="#learn-more">
+LEARN MORE
+</a>
+</div>
+<div class="relative shrink-0 flex items-center justify-center">
+<div class="w-64 h-64 md:w-80 md:h-80 rounded-2xl bg-gradient-to-tr from-cyan-500/20 via-teal-500/10 to-transparent flex items-center justify-center border border-white/60 p-4">
+<img alt="Redmi Note 10 promotional showcase with AMOLED display" class="max-h-60 max-w-full object-contain drop-shadow-2xl rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2H7NxIxMD7u2kOeTXDGjo-hYFCUBAl0BtZX1cj8BqdVO4hPne-vs0EDoVFvtr5qLU6AIRJ-c-etZa6l438J__JNzui6br-lqVMxQjg23nKnvBMTHvZcUn1dSpnH0cdlrzHKjGzyZxr0z9Ib8RGQKM6ygS6CL1MUFnSlNq4W8oM6WwXIPYWbIhDyBf8_-Dbj8Nch2rmgC1AZth9ATj2VjvwIx0yEwGZ9Bk1Rols1HKrKopM_Mfz5oogw">
+</div>
+</div>
+</div>
+</section>
+<section aria-label="Featured brands" class="max-w-[1440px] mx-auto px-4 lg:px-8 mb-8">
+<div class="brand-carousel flex gap-6 overflow-x-auto py-3 px-1 snap-x snap-mandatory">
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Apple</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Samsung</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Xiaomi</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Infinix</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">TCL</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Haier</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Lenovo</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">HP</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">OPPO</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Vivo</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Realme</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Tecno</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Dell</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">ASUS</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Dawlance</span>
+</div>
+<div class="min-w-[136px] snap-start flex flex-col items-center gap-3 text-center">
+<div class="w-32 h-32 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-md"><img alt="Dawlance logo" class="w-24 h-24 rounded-full bg-white object-contain p-2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgLBWWAuOQc4nw_31aFlXqtM9cqCqzq7iTfEXotGc-Ig&amp;s=10"></div>
+<span class="text-sm font-bold text-slate-800">Orient</span>
+</div>
+</div>
+</section>
+<main class="max-w-[1440px] mx-auto px-4 lg:px-8 pb-16">
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+<aside class="lg:col-span-1" data-purpose="catalog-filters">
+<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs sticky top-24 space-y-6">
+<div class="flex items-center justify-between pb-4 border-b border-slate-100">
+<div>
+<h2 class="text-base font-bold text-slate-900 leading-tight">Filters</h2>
+<span class="text-xs text-slate-500">Showing 72 results</span>
+</div>
+<button class="text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline">
+Clear All
+</button>
+</div>
+<div class="space-y-3 pb-5 border-b border-slate-100">
+<h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Price</h3>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<div>
+<label class="text-[10px] text-slate-500 mb-1 block">Min price</label>
+<div class="border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 bg-slate-50">
+0
+</div>
+</div>
+<div>
+<label class="text-[10px] text-slate-500 mb-1 block">Max price</label>
+<div class="border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 bg-slate-50 text-right">
+7,875,000
+</div>
+</div>
+</div>
+<input class="w-full accent-brand-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg" max="7875000" min="0" type="range" value="7875000">
+<div class="text-[11px] text-slate-500 text-center font-medium">
+Price: PKR 0 - PKR 7,875,000
+</div>
+</div>
+<div class="space-y-3 pb-5 border-b border-slate-100">
+<h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Color</h3>
+<div class="grid grid-cols-2 gap-2 text-xs text-slate-700">
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700">
+<span class="w-3.5 h-3.5 rounded-full bg-gray-400 border border-slate-300"></span> Grey
+</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700">
+<span class="w-3.5 h-3.5 rounded-full bg-amber-100 border border-slate-300"></span> Cream
+</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700">
+<span class="w-3.5 h-3.5 rounded-full bg-teal-600 border border-slate-300"></span> Teal
+</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700">
+<span class="w-3.5 h-3.5 rounded-full bg-blue-900 border border-slate-300"></span> Navy Blue
+</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700">
+<span class="w-3.5 h-3.5 rounded-full bg-slate-200 border border-slate-300"></span> Silver
+</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700">
+<span class="w-3.5 h-3.5 rounded-full bg-orange-500 border border-slate-300"></span> Orange
+</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700">
+<span class="w-3.5 h-3.5 rounded-full bg-red-900 border border-slate-300"></span> Maroon
+</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700">
+<span class="w-3.5 h-3.5 rounded-full bg-black border border-slate-300"></span> Black
+</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700">
+<span class="w-3.5 h-3.5 rounded-full bg-yellow-400 border border-slate-300"></span> Yellow
+</label>
+</div>
+</div>
+<div class="space-y-2 pb-5 border-b border-slate-100">
+<h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Air Conditioner Type</h3>
+<div class="space-y-1.5 text-xs text-slate-700">
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Split</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Floor Standing</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Cassette</label>
+</div>
+</div>
+<div class="space-y-2 pb-5 border-b border-slate-100">
+<h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Warranty</h3>
+<div class="space-y-1.5 text-xs text-slate-700">
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> No Warranty</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> 3 Years Brand Warranty</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> 1-2 Years</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Official Warranty</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> 10 Years Warranty</label>
+</div>
+<button class="text-[11px] font-semibold text-brand-700 hover:underline pt-1">View More ▾</button>
+</div>
+<div class="space-y-2 pb-5 border-b border-slate-100">
+<h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">ROM</h3>
+<div class="space-y-1.5 text-xs text-slate-700">
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> 64GB</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> 128GB</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> 256GB</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> 512GB</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> 1TB</label>
+</div>
+</div>
+<div class="space-y-2 pb-5 border-b border-slate-100">
+<h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Inverter Type</h3>
+<div class="space-y-1.5 text-xs text-slate-700">
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Inverter</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Non-Inverter</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> T-AI Inverter</label>
+</div>
+</div>
+<div class="space-y-2">
+<h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Brand</h3>
+<div class="space-y-1.5 text-xs text-slate-700">
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Apple</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Samsung</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Xiaomi</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Infinix</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> HP</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> Haier</label>
+<label class="flex items-center gap-2 cursor-pointer hover:text-brand-700"><input class="rounded text-brand-600 focus:ring-brand-500 border-slate-300" type="checkbox"> TCL</label>
+</div>
+<button class="text-[11px] font-semibold text-brand-700 hover:underline pt-1">View More ▾</button>
+</div>
+</div>
+</aside>
+<section class="lg:col-span-3" data-purpose="product-grid-section">
+<div class="bg-white rounded-xl border border-slate-200 px-4 py-3 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+<div class="text-xs text-slate-600 font-medium">
+Showing <span class="font-bold text-slate-900">1 - 24</span> of <span class="font-bold text-slate-900">72</span> results
+</div>
+<div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+<div class="flex items-center gap-2">
+<label class="text-xs text-slate-500 font-medium shrink-0" for="sort-dropdown">Sort By:</label>
+<select class="text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600" id="sort-dropdown">
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Popularity</option>
+<option>Newest Arrivals</option>
+</select>
+</div>
+<div class="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-slate-50 p-0.5">
+<button class="p-1 px-2 text-xs bg-white rounded shadow-xs font-bold text-brand-700" title="Grid View">⊞</button>
+<button class="p-1 px-2 text-xs text-slate-500 hover:text-slate-800" title="List View">☰</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4" data-purpose="product-list">
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group">
+<div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-amber-500 rounded shadow-sm">Gold</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="iPhone 13 Pro &amp; 13 Pro Max PTA Approved" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtHD6CmX1AQMeQ1riW2P9Eqmd8NywO6bduQG5rZmG-LEObZnjs4jOdkzufR8IDmllW8uIR0GxIidzttq4YKpP_Awt0TqPOSJcmOUAJ2YwmXqvVcYHmrCHdiv09YpHZ0AVxaotwumgYCEBSZ_wfc11qVmr4LYu0pViM-UDb0FxkpFFvZGP62Sbh3wWdpqdAvC_k0fw8bbL2vfmncJxRJ1fh0eq7TqqcVP16vzierGsddcyxZq-Rp_IXbg">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+iPhone 13 Pro &amp; 13 Pro Max PTA Approved (Like New)
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="text-sm font-bold text-brand-700">
+PKR 164,999/-
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">IPHONE LIKENEW</span>
+</div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group">
+<div class="absolute top-3 right-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-200 rounded-md">Save 11%</span></div>
+<div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-teal-600 rounded shadow-sm">Diamond</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="iPhone 15 Pro Max PTA Approved Like New 256GB" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC90_IdZnuDGaDp2SViudzvJc3ZyCnnCdLtS9xKl0CLEYR3TWPzfZ0IkUBAynuekRnPgRR3Zgj3adSVwRVvdaXO5PXgVQi-mlN6dgInXENBUN_nXZC9efXQDyveoHcQJUmC73yLMiDCXTRqfFT6TX-2PVEC0jhUTGlsHbY6N_ssP9VfuUEF4wt4YDVAaxXtf_Nlfue51KGANXcU2cmJykl5WFEus6LILMB1sH3wZ-SDAXhOj6BXc8PdlQ">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+iPhone 15 Pro Max PTA Approved Like New 256GB
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="flex items-baseline gap-2">
+<span class="text-sm font-bold text-brand-700">PKR 389,999/-</span>
+<span class="text-[10px] text-slate-400 line-through">PKR 439,000/-</span>
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">MERCANTILE PAKISTAN</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-1 mt-1.5 rounded-full bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white shadow-sm ring-1 ring-teal-500/30"><span class="material-symbols-outlined text-[13px] text-amber-300" style="font-variation-settings: 'FILL' 1;">verified_user</span><span class="text-[9px] font-bold tracking-tight leading-none">Official Store</span></div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group">
+<div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-gray-400 rounded shadow-sm">Silver</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="Google Pixel 7A 8GB/128GB PTA Approved Like New" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl1xzie9jGupYaZR7WTGXM6LQCp7aP3pFX6Fd8Rd4vIufi9ZQcPom9Zn-TbAGjoOP-DYocJe6AUw3HYntGNXShdbMcIC_NOMjLI--J4KM1yxVpwBHeokRAWnEPPT7aTUjHn3u3HjNqmhCFeV5kFnnESEHdkfMaHqwjT4hXxSmTkkxMxwkid82h6HPfqIkMDlDYWCNBsjWHK5RooVUpg7UhECZJ1LAKVk7oShRXq0h3bkOWJfORBkRyVQ">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+Google Pixel 7A 8GB/128GB PTA Approved Like New
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="text-sm font-bold text-brand-700">
+PKR 98,999/-
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">IPHONE LIKENEW</span>
+</div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group"><div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-gray-400 rounded shadow-sm">Silver</span></div>
+<div class="absolute top-3 right-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-200 rounded-md">Save 14%</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="Samsung Galaxy A07 4GB/64GB Official Warranty" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrrDym2tku-V8fODAXwdv1qaQC96WbexpFqal7pIy38v16Royi3e2Zgib05053fFZePVC-5W-H2tt-L5S-7m8Fntms2UEabp7cBS3vXbUgqOvT10S1GWRM-tL7CIXZOrwbHN4MzEtRgR4JaMOgRIwgh_i83lMmBI0_4HH-mV8dPgpici6MnpzQE8ed2L_ILj3UlYxRlV-OqYJpIXWF7uYRjIT9kWVEHpqd0KIKpSC4DTqL915V9IOwqw">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+Samsung Galaxy A07 4GB/64GB Official Warranty
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="flex items-baseline gap-2">
+<span class="text-sm font-bold text-brand-700">PKR 28,499/-</span>
+<span class="text-[10px] text-slate-400 line-through">PKR 32,999/-</span>
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">AIR LINK TECH</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-1 mt-1.5 rounded-full bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white shadow-sm ring-1 ring-teal-500/30"><span class="material-symbols-outlined text-[13px] text-amber-300" style="font-variation-settings: 'FILL' 1;">verified_user</span><span class="text-[9px] font-bold tracking-tight leading-none">Official Store</span></div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group"><div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-gray-400 rounded shadow-sm">Silver</span></div>
+<div class="absolute top-3 right-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-200 rounded-md">Save 8%</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="Haier HSU-18HFM DC Inverter AC Heat &amp; Cool 1.5 Ton" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrgQjUfNeDYKCvfO8WW85n8a0eoUyDk0ejxH2ilqpH0uDHIFmxzR7FT5XCCCRL_n0fK2S8PI-ol-7SvqQIQPFBRDekIuIa3EKLjNa8sm2iUA4F9flcGES24vMTcE04Du0wqPOmmIY1Mbkmkewd-PeBu8MG_An6zBZyUkk0fgFTgwCnAhX4MytdC9xuuEvL9U4UTn58Y78jmXgy7JUWoHspWw2QONttXwPrZY6G-7kdGwj7GHR7C9xaiA">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+Haier HSU-18HFM DC Inverter AC Heat &amp; Cool 1.5 Ton
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="text-sm font-bold text-brand-700">
+PKR 142,000/-
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">AYS ELECTRONICS</span>
+</div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group"><div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-amber-500 rounded shadow-sm">Gold</span></div>
+<div class="absolute top-3 right-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-200 rounded-md">Save 5%</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="HP ProBook 450 G8 Core i5 11th Gen 8GB RAM 256GB SSD" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE9V7uV41-OI44Y7RGAb5NJ97xwHcDxBWAc7NI0sMQH3oWFvBEdWw7NtR1laxvT84tCSNEtoyHcmtHvXcNwb8LHZkH8JqKy5LOveQLfMo2lQ1ORu2xLEHMbsNZNTKENQpyCpmZp2SxJFL9RJ9ma7IB3a-U7oBTeAXB_-4RSmDzF9JtDnQJIkkeJOVManwOOjfCyVw55Iu_Fw_Z4a_HCaxiUvF2SMPiTu3sioDHcITFMc-skxTJqsQYWA">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+HP ProBook 450 G8 Core i5 11th Gen 8GB RAM 256GB SSD
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="text-sm font-bold text-brand-700">
+PKR 184,999/-
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">SMART TECH NOVO</span>
+</div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group"><div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-amber-500 rounded shadow-sm">Gold</span></div>
+<div class="absolute top-3 right-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-200 rounded-md">Save 6%</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="TCL 32S51K 32 Inch FHD Bezel-Less Google Smart TV" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbBSMDpVJXdp4xvGBnsv1AM9pq07-la2s57FfnEAQIKzjESL1RVDC1gvt_pyufJd4hux-o4KqCdsF1Oq1-Xq96Qu4F2ka_SIEMaQJohtCgn2Z9mjQphfSHy7Fg-BCpBlg8P6W3TlJK9eqy0TC3p-6PwBnVdAKHpAxToNSoR0xw9FC08wc0j4OGpDxM457wSkiRKJEGrz32q0ESmD1eLhEsy-NREEFvR1XwgLPRbLl1YhNd2Jsa9SLaLA">
+</div>
+<a href="/storefront/product.html" class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+TCL 32S51K 32 Inch FHD Bezel-Less Google Smart TV
+</a>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="text-sm font-bold text-brand-700">
+PKR 44,900/-
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">TCL OFFICIAL PAKISTAN</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-1 mt-1.5 rounded-full bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white shadow-sm ring-1 ring-teal-500/30"><span class="material-symbols-outlined text-[13px] text-amber-300" style="font-variation-settings: 'FILL' 1;">verified_user</span><span class="text-[9px] font-bold tracking-tight leading-none">Official Store</span></div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group"><div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-amber-500 rounded shadow-sm">Gold</span></div>
+<div class="absolute top-3 right-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-600 border border-rose-200 rounded-md">Save 10%</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="Infinix Note 40 Pro 8GB/256GB Official Warranty" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbt0pB0wPDEh45So-ldsJ6Qepjfug67R6JVNxph3CFVeS9OrsLAL_-0WmbGTqtbZGRXPWs4r43y4Zh8aQpk10N7Y6P1qEXsaDZVoSYwQSH8QMu0whI1xDdblNEJT8rXfMHnPLmiK8yW13IrbbDdOgzYFFoTaxvJ-TtRarpBZ5QrAuHpqOIhaKf7ar74SPf7pyhAMXdyMBR7ye7vSE8XXQsat90532uWny4Nmdk5C3y9wiNyPVBWgGr8g">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+Infinix Note 40 Pro 8GB/256GB Official Warranty
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="text-sm font-bold text-brand-700">
+PKR 64,999/-
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">AIR LINK TECH</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-1 mt-1.5 rounded-full bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white shadow-sm ring-1 ring-teal-500/30"><span class="material-symbols-outlined text-[13px] text-amber-300" style="font-variation-settings: 'FILL' 1;">verified_user</span><span class="text-[9px] font-bold tracking-tight leading-none">Official Store</span></div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group"><div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-gray-400 rounded shadow-sm">Silver</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="Orient Hybrid Fan 56-Inch Built-in Battery Ceiling Fan" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPs70uX6LzE3cwASYSuTXEyc61C-bBmbwVqe04LRpj5KtbphS0vAMuhRDNM8mNszKh6y12nB_N2pUTWLjERbHqIfmadU_axg6maXB7VDW2CDqVSHaSno5Xg517qXHLWBeYcAdWIOPayQCMf8rJTc_Kv_RoCBpPEEsqVjZhcoZnJQnweUxLOzC1BJj6g02LMCM-_CHsuzsUlfP_iGg1WSqyJ0R9L-pPp7z3E2qsp5H5UspfP-_hmzFTlw">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+Orient Hybrid Fan 56-Inch Built-in Battery Ceiling Fan
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="text-sm font-bold text-brand-700">
+PKR 14,350/-
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">ORIENT STORE</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-1 mt-1.5 rounded-full bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white shadow-sm ring-1 ring-teal-500/30"><span class="material-symbols-outlined text-[13px] text-amber-300" style="font-variation-settings: 'FILL' 1;">verified_user</span><span class="text-[9px] font-bold tracking-tight leading-none">Official Store</span></div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group"><div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-teal-600 rounded shadow-sm">Diamond</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="Apple MacBook Air 13-Inch M2 8GB 256GB SSD Starlight" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPymWM5VTQQjQsGYNCe3ypns8xc8gYuS_6Iga5W0enx0HfgNSfqyjttei4YRUA54xV7Qe-zCddbHtKitpXPnLVcYdbiDqelzgYkONul04wYgNeGCM0d9IcMRwhVS0PuPvFwx4cVkhmRYLD8nfOMpyXD-NGSGZ8zwN73XjLq5sINnUmZpdBqMZCRJHSFYlds2sLVAtE_TW5T8Yh7uEyKCgxjQsc44neifcHjvMDNEaIPo9FiLdU9QDoTw">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+Apple MacBook Air 13-Inch M2 8GB 256GB SSD Starlight
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="text-sm font-bold text-brand-700">
+PKR 289,999/-
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">MERCANTILE PAKISTAN</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-1 mt-1.5 rounded-full bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white shadow-sm ring-1 ring-teal-500/30"><span class="material-symbols-outlined text-[13px] text-amber-300" style="font-variation-settings: 'FILL' 1;">verified_user</span><span class="text-[9px] font-bold tracking-tight leading-none">Official Store</span></div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group"><div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-gray-400 rounded shadow-sm">Silver</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="Haier Solo Series Microwave Oven 20 Litre" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRyEWYmP_48izDBAbHlwfq2hlWbjQ0G7o0LQs492rn9ATEkCjrtPd5L6I9-B1VJB0Sputp8w8bhUJreeg6fjdgur8YdQc1DZyn2CKOBlttquAlRC2eZtlJoYE37U_5T8EK5GFBFH_d0f5VDSLGVaFtY_SzHFUiH2kNV1Qo19syPB78-5PrvFuP6S10QplAnQ1OSLBu38oE8Bihi2P3SqtcWu1XTM1400TKz8wsoCEAZfJ93qCnMbQQxg">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+Haier Solo Series Microwave Oven 20 Litre (HMN-20MX80)
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="text-sm font-bold text-brand-700">
+PKR 22,400/-
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">AYS ELECTRONICS</span>
+</div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between card-transition relative group"><div class="absolute top-3 left-3 z-10"><span class="inline-block px-2 py-0.5 text-[10px] font-bold text-white bg-teal-600 rounded shadow-sm">Diamond</span></div>
+<div>
+<div class="w-full h-44 bg-slate-50 rounded-lg flex items-center justify-center p-3 mb-3 overflow-hidden">
+<img alt="Vivo V30 Lite 5G 8GB/256GB 80W Fast Charge" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAFAe2Mp8g2Pp-vs8_H6JpGq94JKEpCbVH-LGsQkcLbRqUDRKExKJ4GUlfFMYG4QX59PYGkQqqAOWSpe76jgfskwrNZk2rw8JDTDe14bCvdJWgI5z2ntMn6nL_VNCYbDlzK6uZyMQY7AM1kMFylusuI7X09CISUqna1_tDt-CRCmvn3Z3iMzAQU9x6PzPMoNLZlMF220u-Qax8vUPv0cyJhTfRrfPOZ-iT7hg7IEUvWCWaYbY8cPEf3A">
+</div>
+<h3 class="text-xs font-semibold text-slate-900 line-clamp-2 leading-snug hover:text-brand-700 cursor-pointer">
+Vivo V30 Lite 5G 8GB/256GB 80W Fast Charge
+</h3>
+</div>
+<div class="mt-4 pt-3 border-t border-slate-100">
+<div class="text-sm font-bold text-brand-700">
+PKR 54,999/-
+</div>
+<div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+<span class="">🏢</span> <span class="uppercase tracking-wide font-medium">AIR LINK TECH</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-1 mt-1.5 rounded-full bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white shadow-sm ring-1 ring-teal-500/30"><span class="material-symbols-outlined text-[13px] text-amber-300" style="font-variation-settings: 'FILL' 1;">verified_user</span><span class="text-[9px] font-bold tracking-tight leading-none">Official Store</span></div>
+</div>
+</article>
+</div>
+<div class="mt-12 text-center" data-purpose="load-more-container">
+<button class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs uppercase tracking-wider px-10 py-3.5 rounded-xl shadow-sm transition-all hover:shadow-md inline-flex items-center gap-2">
+Load More
+</button>
+<div class="text-xs text-slate-400 mt-3">
+Viewing 12 of 72 products
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="bg-white border-t border-slate-200 text-slate-600 text-xs" data-purpose="main-footer">
+<div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-12">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
+<div class="space-y-4 md:col-span-1">
+<div class="flex items-center gap-2">
+<img alt="Faysal Bank" class="h-10 object-contain mix-blend-multiply" onerror="this.onerror=null; this.src='https://placehold.co/180x40/2D9494/ffffff?text=faysalbank';" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</div>
+<div class="flex items-center space-x-4 text-slate-500 text-base pt-1">
+<a aria-label="LinkedIn" class="hover:text-brand-700 transition-colors" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+<a aria-label="Facebook" class="hover:text-brand-700 transition-colors" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+<a aria-label="Instagram" class="hover:text-brand-700 transition-colors" href="#"><i class="fa-brands fa-instagram"></i></a>
+<a aria-label="YouTube" class="hover:text-brand-700 transition-colors" href="#"><i class="fa-brands fa-youtube"></i></a>
+<a aria-label="Twitter X" class="hover:text-brand-700 transition-colors" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+</div>
+<p class="leading-relaxed text-slate-500 pt-1">
+Faysal House, ST-02, Shahrah-e-Faisal, Karachi
+</p>
+</div>
+<div class="space-y-3">
+<h4 class="font-bold text-slate-900 text-sm">Get to Know Us</h4>
+<ul class="space-y-2 text-slate-600">
+<li class=""><a class="hover:text-brand-700 transition-colors" href="#">About Us</a></li>
+<li class=""><a class="hover:text-brand-700 transition-colors" href="#">Contact Us</a></li>
+<li class=""><a class="hover:text-brand-700 transition-colors" href="#">Terms &amp; Conditions</a></li>
+</ul>
+</div>
+<div class="space-y-3">
+<h4 class="font-bold text-slate-900 text-sm">Customer Service</h4>
+<ul class="space-y-2 text-slate-600">
+<li class=""><a class="hover:text-brand-700 transition-colors" href="#">FAQs</a></li>
+</ul>
+</div>
+<div class="space-y-3">
+<h4 class="font-bold text-slate-900 text-sm">Orders &amp; Returns</h4>
+<ul class="space-y-2 text-slate-600">
+<li class=""><a class="hover:text-brand-700 transition-colors" href="#">Return &amp; Exchange</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-12 pt-6 border-t border-slate-100 text-center text-slate-500 text-xs">
+<p class="">© Copyright 2026. Faysal Bank. All Rights Reserved.</p>
+</div>
+</div>
+</footer>
+
+<div id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div>
+
+<script>
+  document.querySelectorAll('.brand-carousel').forEach((carousel) => {
+    carousel.addEventListener('wheel', (event) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+      const atStart = carousel.scrollLeft <= 0;
+      const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 1;
+      if ((event.deltaY < 0 && !atStart) || (event.deltaY > 0 && !atEnd)) {
+        event.preventDefault();
+        carousel.scrollLeft += event.deltaY;
+      }
+    }, { passive: false });
+  });
+
+  const tierGuidance = {
+    Gold: 'A popular product with over 10 units sold.',
+    Diamond: 'A top-selling product with over 25 units sold.',
+    Silver: 'A frequently purchased product with over 5 units sold.'
+  };
+
+  document.querySelectorAll('[data-purpose="product-list"] .absolute.top-3.left-3 > span').forEach((badge) => {
+    const tier = badge.textContent.trim();
+    const guidance = tierGuidance[tier];
+    if (!guidance) return;
+
+    badge.classList.add('tier-badge');
+    badge.dataset.tooltip = guidance;
+    badge.title = guidance;
+    badge.tabIndex = 0;
+    badge.setAttribute('aria-label', `${tier} tier. ${guidance}`);
+  });
+</script>
+<script src="/storefront/storefront.js" defer></script>
+</body></html>
